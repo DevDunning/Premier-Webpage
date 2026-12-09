@@ -7,6 +7,7 @@ export type FurnitureCategory = {
   summary: string;
   introduction: string;
   highlights: string[];
+  itemIds?: string[];
 };
 
 export const categories: FurnitureCategory[] = [
@@ -17,12 +18,12 @@ export const categories: FurnitureCategory[] = [
     image: "/images/Marley.jpg",
     imageAlt: "Coordinating living room furniture",
     summary:
-      "Explore sofas, loveseats, sectionals, and accent seating for the heart of your home.",
+      "Browse sofas, loveseats, accent chairs and lamps for your living room.",
     introduction:
       "Premier Furniture offers comfortable living room options across a range of styles, sizes, and budgets. Visit either showroom for current availability and help finding pieces that work together.",
     highlights: [
       "Sofas and loveseats",
-      "Sectionals and accent chairs",
+      "Accent seating and lighting",
       "Coordinating living room collections",
     ],
   },
@@ -30,8 +31,8 @@ export const categories: FurnitureCategory[] = [
     slug: "bedroom",
     title: "Bedroom Furniture",
     eyebrow: "A more comfortable retreat",
-    image: "/images/bedset.png",
-    imageAlt: "Coordinating bedroom furniture set",
+    image: "/images/products/PCB1170-bedroom-16.webp",
+    imageAlt: "Ashley Makidern tan queen storage bed styled with pillows in a furnished bedroom",
     summary:
       "Find beds, dressers, nightstands, and coordinating pieces for a complete bedroom.",
     introduction:
@@ -105,6 +106,97 @@ export const categories: FurnitureCategory[] = [
       "End and chairside tables",
       "Coordinating occasional table sets",
     ],
+  },
+  {
+    "slug": "sectionals",
+    "title": "Sectional Sofas",
+    "eyebrow": "",
+    "image": "/images/products/catnapper-abraxas-room.webp",
+    "imageAlt": "Catnapper Abraxas sectional arranged in a living room",
+    "summary": "Compare stationary, modular and reclining sectionals for your living room.",
+    "introduction": "Start with the wall length and the side where you want the return. Check the configuration pictured against the arrangement available in the showroom.",
+    "highlights": [
+      "Modular configurations",
+      "Stationary and reclining seats",
+      "Sectional upholstery and finishes"
+    ],
+    "itemIds": [
+      "193",
+      "3345",
+      "3145",
+      "4047",
+      "4375",
+      "30901",
+      "225"
+    ]
+  },
+  {
+    "slug": "lift-chairs",
+    "title": "Power Lift Chairs",
+    "eyebrow": "",
+    "image": "/images/products/ashley-1790312-view-0.webp",
+    "imageAlt": "Ashley Aureta charcoal power lift recliner",
+    "summary": "Browse power lift chairs by brand, upholstery and model number.",
+    "introduction": "Compare seat height, seat depth and the space behind the chair. Look at the upright and reclined positions where both views are available.",
+    "highlights": [
+      "Lift and recline controls",
+      "Upholstery options",
+      "Seat measurements"
+    ],
+    "itemIds": [
+      "1760912",
+      "1790312",
+      "6390912",
+      "4825",
+      "4861",
+      "4891",
+      "11MZ13",
+      "11BZ13",
+      "54827"
+    ]
+  },
+  {
+    "slug": "bedroom-storage",
+    "title": "Dressers, Chests & Nightstands",
+    "eyebrow": "",
+    "image": "/images/products/B440-46-retail-0.webp",
+    "imageAlt": "Ashley Wynnlow five-drawer bedroom chest",
+    "summary": "Compare bedside storage, wide dressers, tall chests and wardrobes.",
+    "introduction": "Start with the space beside your bed or along the wall. Compare drawer counts and finishes, and check the room needed to open the drawers.",
+    "highlights": [
+      "Nightstands",
+      "Dressers and drawer chests",
+      "Wardrobes"
+    ],
+    "itemIds": [
+      "B440-46",
+      "B211-31",
+      "B219-31",
+      "B219-92",
+      "B394-31",
+      "B394-92",
+      "467321-2",
+      "263017",
+      "195-055"
+    ]
+  },
+  {
+    "slug": "tv-stands",
+    "title": "TV Stands & Entertainment Centers",
+    "image": "/images/products/W808-68-room.jpg",
+    "imageAlt": "Ashley Camdill TV stand in a furnished room",
+    "summary": "Explore media furniture and compare cabinet widths.",
+    "introduction": "Measure the space along the wall and the span of your TV feet. Use the cabinet measurements where listed to check your fit.",
+    "highlights": [
+      "TV stands",
+      "Entertainment centers",
+      "Cabinet dimensions"
+    ],
+    "itemIds": [
+      "W808-68",
+      "W2616"
+    ],
+    "eyebrow": ""
   },
 ];
 

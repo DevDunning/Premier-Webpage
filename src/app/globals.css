@@ -18,6 +18,7 @@
 ========================= */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -32,7 +33,7 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid rgba(225, 29, 72, 0.45);
+  outline: 3px solid #b91c1c;
   outline-offset: 3px;
 }
 
@@ -43,10 +44,6 @@ h1,
 h2,
 h3 {
   letter-spacing: -0.02em;
-}
-
-p {
-  color: var(--muted);
 }
 
 /* =========================

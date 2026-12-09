@@ -6,10 +6,10 @@ import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
 const navigation = [
-  { label: "Deals", href: "/#promotions" },
+  { label: "Shop by room", href: "/#categories" },
+  { label: "Clearance", href: "/clearance" },
   { label: "Brands", href: "/#brands" },
   { label: "Services", href: "/#services" },
-  { label: "Categories", href: "/#categories" },
   { label: "Contact", href: "/#contact" },
 ];
 

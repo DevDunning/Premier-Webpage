@@ -1,13 +1,22 @@
 import { MetadataRoute } from "next";
+import { categories } from "@/data/categories";
+import { isMaintenanceMode } from "@/lib/maintenance";
+import { priorityProductIds, productPagePath } from "@/lib/product-pages";
+import { showrooms } from "@/lib/locations";
+import { showroomPath, siteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://www.premier.furniture";
+  if (isMaintenanceMode) return [];
 
   return [
     {
-      url: baseUrl,
-      lastModified: new Date(),
-      priority: 1,
+      url: `${siteUrl}/`,
     },
+    { url: `${siteUrl}/clearance` },
+    ...showrooms.map(showroom => ({ url: siteUrl + showroomPath(showroom) })),
+    ...priorityProductIds.map(id => ({ url: siteUrl + productPagePath(id) })),
+    ...categories.map((category) => ({
+      url: `${siteUrl}/categories/${category.slug}`,
+    })),
   ];
 }

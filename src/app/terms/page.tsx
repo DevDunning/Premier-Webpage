@@ -1,6 +1,14 @@
 import Link from "next/link";
 
-export const metadata = { title: "Terms & Conditions | Premier Furniture" };
+const title = "Terms & Conditions | Premier Furniture";
+const description = "Read the terms for using the Premier Furniture website and checking product details with our Tennessee showrooms.";
+
+export const metadata = {
+  title,
+  description,
+  alternates: { canonical: "/terms" },
+  openGraph: { title, description, url: "/terms", siteName: "Premier Furniture", type: "website" as const },
+};
 
 export default function TermsPage() {
   return (

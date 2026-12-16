@@ -1,7 +1,15 @@
-export const metadata = { title: "Privacy Policy | Premier Furniture" };
-
 import Link from "next/link";
 import { locations } from "@/lib/locations";
+
+const title = "Privacy Policy | Premier Furniture";
+const description = "Learn how Premier Furniture handles information when you browse our website and how to contact us about privacy.";
+
+export const metadata = {
+  title,
+  description,
+  alternates: { canonical: "/privacy" },
+  openGraph: { title, description, url: "/privacy", siteName: "Premier Furniture", type: "website" as const },
+};
 
 export default function PrivacyPage() {
   return (

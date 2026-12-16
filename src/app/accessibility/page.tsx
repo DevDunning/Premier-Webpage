@@ -1,5 +1,15 @@
 import { locations } from "@/lib/locations";
 
+const title = "Accessibility | Premier Furniture";
+const description = "Find out how to request help browsing the Premier Furniture website or report an accessibility issue to our team.";
+
+export const metadata = {
+  title,
+  description,
+  alternates: { canonical: "/accessibility" },
+  openGraph: { title, description, url: "/accessibility", siteName: "Premier Furniture", type: "website" as const },
+};
+
 export default function AccessibilityPage() {
   return (
     <main id="main-content" className="bg-white">

@@ -1,5 +1,15 @@
 import Link from "next/link";
 
+const title = "Cookie Policy | Premier Furniture";
+const description = "Learn how Premier Furniture uses cookies and how to manage your cookie preferences on this website.";
+
+export const metadata = {
+  title,
+  description,
+  alternates: { canonical: "/cookies" },
+  openGraph: { title, description, url: "/cookies", siteName: "Premier Furniture", type: "website" as const },
+};
+
 export default function CookiesPage() {
   return (
     <main id="main-content" className="bg-white">

@@ -1,3 +1,4 @@
+import PhotoTasks from "./PhotoTasks";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { products } from "@/data/products";
@@ -41,17 +42,29 @@ export default function PhotoReview() {
   const regular: Row[] = products.map(p => ({ id:p.id, name:p.brand + " " + p.name, group:groups[p.category] ?? p.category, images:[...catalogPhotos(p.id), ...p.images] }));
   const offers: Row[] = [
     ...clearanceItems.map(c => ({ id:c.id, name:c.name, group:"Clearance", images:[c.image,...(c.additionalImages ?? []),...(c.roomImage ? [c.roomImage] : [])] })),
-    ...additionalClearanceOffers.map(c => ({ id:c.id ?? (c.photoPage ? "crushed-beige" : "Set · $" + c.price), name:c.name, group:"Clearance", images:c.photos ?? [] })),
+    ...additionalClearanceOffers.map(c => ({ id:c.id ?? (c.photoPage ? "crushed-beige" : "Offer · $" + c.price), name:c.name, group:"Clearance", images:c.photos ?? [] })),
   ];
   const missing = regular.filter(r => !r.images.length);
   const review = new Set(sources.filter(s => s.review).map(s => s.id));
+  const tasks = [...offers.filter(r => !r.images.length), ...missing].map(r => {
+    const candidate = sources.find(s => s.id === r.id);
+    const need = candidate?.review ? "Check tag against " + candidate.review
+      : candidate ? "Verify retailer photo or provide a direct product link"
+      : r.name.includes("Floor Mirror") ? "Manufacturer label and model. Exclude TEI 8715-B."
+      : r.group === "Clearance" ? "Brand, color and model numbers for both pieces"
+      : r.group === "Mattresses" ? "Manufacturer and full model on mattress label"
+      : r.group === "Living room" || r.group === "Recliners & lift chairs" ? "Factory model, fabric code and configuration"
+      : "Manufacturer model, finish and included pieces";
+    return {group:r.group, id:r.id, name:r.name, need};
+  });
   return <main id="main-content" className="mx-auto max-w-6xl px-5 py-10">
     <p className="text-sm font-bold uppercase tracking-wide text-red-700">Preview only</p>
     <h1 className="mt-2 text-4xl font-bold">Catalog photo review</h1>
     <p className="mt-3 text-stone-700">Photo references in this build · {regular.length - missing.length} of {regular.length} regular items and {offers.filter(r => r.images.length).length} of {offers.length} clearance offers. Open a photo to inspect it at full size.</p>
+    <PhotoTasks rows={tasks} />
     <PhotoGroup title="Clearance" rows={offers}/>
     <PhotoGroup title="Check these model numbers" rows={regular.filter(r => review.has(r.id))}/>
     <PhotoGroup title="New catalog photos" rows={regular.filter(r => catalogPhotos(r.id).length)}/>
-    <PhotoGroup title="Still need photos" rows={missing.filter(r => !review.has(r.id)).sort((a,b) => a.group.localeCompare(b.group))}/>
+    <PhotoGroup title="Check retailer links" rows={missing.filter(r => !review.has(r.id) && sources.some(s => s.id === r.id))}/>
   </main>;
 }

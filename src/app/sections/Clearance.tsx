@@ -9,6 +9,8 @@ import { locations } from "@/lib/locations";
 const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0, minimumFractionDigits: 0 });
 
 export default function Clearance({ fullPage = false }: { fullPage?: boolean }) {
+  const photographed = additionalClearanceOffers.filter(offer => offer.photos?.length);
+  const other = additionalClearanceOffers.filter(offer => !offer.photos?.length);
   const Heading = fullPage ? "h1" : "h2";
   return (
     <section id="clearance" aria-labelledby="clearance-heading" className="scroll-mt-24 border-y border-gray-200 bg-gray-50 py-20">
@@ -50,14 +52,25 @@ export default function Clearance({ fullPage = false }: { fullPage?: boolean }) 
             })}
           </div>
         )}
-        <details open={fullPage} className="mt-8 rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
-          <summary className="cursor-pointer font-semibold text-emerald-800">More green-tag offers ({additionalClearanceOffers.length})</summary>
+        {photographed.length > 0 && <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {photographed.map(offer => <article key={offer.name} className="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+            <ClearanceOfferPhotos offer={offer} />
+            <div className="flex flex-1 flex-col p-6">
+              <h3 className="text-xl font-bold">{offer.name}</h3>
+              <p className="mb-4 mt-2 text-sm text-gray-600">{offer.description}</p>
+              <p className="mt-auto pb-4 text-3xl font-bold text-emerald-800">{currency.format(offer.price)}</p>
+              {offer.status === "sold" ? <strong>Sold</strong> : <Inquiry name={offer.name} clearance code={offer.id} location={offer.showroom ? locations[offer.showroom].slug : undefined} />}
+            </div>
+          </article>)}
+        </div>}
+        {other.length > 0 && <details open={fullPage} className="mt-8 rounded-2xl border border-gray-200 bg-white p-6 sm:p-8">
+          <summary className="cursor-pointer font-semibold text-emerald-800">More green-tag offers ({other.length})</summary>
           <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-            {additionalClearanceOffers.map(offer => (
+            {other.map(offer => (
               <li key={offer.name} className="flex flex-col rounded-xl border border-gray-200 p-4 sm:p-5">
                 <h3 className="font-semibold text-gray-950">{offer.name}</h3>
                 {offer.id && <p className="mt-1 text-sm text-gray-600">Item # {offer.id}</p>}
-                <ClearanceOfferPhotos offer={offer} />
+
                 <p className="mt-2 text-sm leading-relaxed text-gray-700">{offer.description}</p>
                 <p className="mt-3 font-bold tabular-nums text-emerald-800">{currency.format(offer.price)}</p>
                 <p className="mt-2 text-sm text-gray-600">{offer.showroom ? locations[offer.showroom].name : "Confirm location & condition"}{offer.condition && " · " + offer.condition}</p>
@@ -65,7 +78,7 @@ export default function Clearance({ fullPage = false }: { fullPage?: boolean }) 
               </li>
             ))}
           </ul>
-        </details>
+        </details>}
         {!fullPage && <Link href="/clearance" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-emerald-800">Browse all furniture clearance <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>}
       </div>
     </section>

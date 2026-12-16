@@ -18,11 +18,6 @@
     "direct": "https://ornatehome.com/cdn/shop/files/Patterson-Mango-Oak-Black-Counter-Height-5-piece-Dining-Room-Set-Ornate-Home-51221226946807.jpg?crop=center&height=1200&v=1750393163&width=1200"
   },
   {
-    "id": "8715-B",
-    "page": "https://www.kauffmansfurniture.com/product/tei-black-rectangle-floor-standing-mirror-8715-b-352417",
-    "model": "8715-B"
-  },
-  {
     "id": "crushed-beige",
     "page": "https://www.buddyrents.com/delta-furniture-sofa-and-loveseat-3000-22s-l-crushed-beige.html",
     "model": "3000-22S"
@@ -170,5 +165,21 @@
     "model": "195-055",
     "direct": "https://images.afw.com/images/thumbs/0130253_B138-46_c8cbc.jpeg",
     "review": "Kith 195-05 · Black"
+  },
+  {
+    "id": "30901",
+    "page": "https://www.americanfurnitureofslidell.com/products/signature-design-by-ashley-emilia-leather-4-pc-sectional-3090164309014630901773090165",
+    "model": "30901",
+    "direct": "https://www.americanfurnitureofslidell.com/cdn/shop/files/755032_1.jpg?v=1699299045&width=3366"
+  },
+  {
+    "id": "3003",
+    "page": "https://shayfurniture.com/products/3000-galen-chocolate",
+    "model": "3003-S-GC"
+  },
+  {
+    "id": "3002",
+    "page": "https://shayfurniture.com/products/3000-galen-chocolate",
+    "model": "3002-L-GC"
   }
 ]

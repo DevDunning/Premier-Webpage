@@ -3948,7 +3948,7 @@ export const products: GalleryProduct[] = [
   {
     "id": "30901",
     "brand": "Ashley",
-    "name": "Brown Stationary Sectional",
+    "name": "Emilia Caramel Sectional",
     "category": "living-room",
     "description": "A brown sectional with fixed seating. The showroom can confirm the configuration and overall footprint.",
     "source": "",
@@ -3991,9 +3991,9 @@ export const products: GalleryProduct[] = [
   {
     "id": "3003",
     "brand": "AWF",
-    "name": "Chocolate Stationary Sofa",
+    "name": "Galen Chocolate Sofa",
     "category": "living-room",
-    "description": "Chocolate Stationary Sofa from AWF. For the loveseat in this group, search 3002.",
+    "description": "An 83-inch sofa with reversible seat cushions in chocolate polyester. Pairs with loveseat 3002.",
     "source": "",
     "storeReference": true,
     "images": [],
@@ -4006,9 +4006,9 @@ export const products: GalleryProduct[] = [
   {
     "id": "3002",
     "brand": "AWF",
-    "name": "Chocolate Stationary Loveseat",
+    "name": "Galen Chocolate Loveseat",
     "category": "living-room",
-    "description": "Chocolate Stationary Loveseat from AWF. For the sofa in this group, search 3003.",
+    "description": "A 59-inch loveseat with reversible seat cushions in chocolate polyester. Pairs with sofa 3003.",
     "source": "",
     "storeReference": true,
     "images": [],

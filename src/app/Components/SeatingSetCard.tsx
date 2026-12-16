@@ -21,18 +21,16 @@ export default function SeatingSetCard({ name, cover, sofa, loveseat }: Props) {
   const piece = view === "Loveseat" ? loveseat : sofa;
   const setHasPhoto = Boolean(cover || sofa.images.length || loveseat.images.length);
   const title = name + " Sofa & Loveseat";
-  const choices: View[] = ["Set", "Sofa", "Loveseat"];
+  const choices = (["Set", "Sofa", "Loveseat"] as View[]).filter(v => v === "Set" || (v === "Sofa" ? sofa : loveseat).images.length);
   return (
     <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
       {view === "Set" && setHasPhoto && (
         <div className="relative aspect-[4/3] w-full bg-stone-50">
           {cover ? <Image src={cover} alt={`${sofa.brand} ${name} sofa and loveseat together`} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" className="object-contain" /> : (
-            <span className="grid h-full grid-cols-2 items-center gap-1 bg-white p-2">
-              {[sofa, loveseat].map(item => (
+            <span className="grid h-full grid-flow-col auto-cols-fr items-center gap-1 bg-white p-2">
+              {[sofa, loveseat].filter(item => item.images.length).map(item => (
                 <span key={item.id} className="relative block h-full">
-                  {item.images[0] ? <Image src={item.images[0]} alt={item.name} fill sizes="(min-width: 1024px) 16vw, 40vw" className="object-contain" /> : (
-                    <span className="flex h-full items-center justify-center p-2 text-center text-xs text-gray-600">Photo pending</span>
-                  )}
+                  <Image src={item.images[0]} alt={item.name} fill sizes="(min-width: 1024px) 16vw, 40vw" className="object-contain" />
                 </span>
               ))}
             </span>
@@ -42,7 +40,7 @@ export default function SeatingSetCard({ name, cover, sofa, loveseat }: Props) {
       {view !== "Set" && piece.images.length > 0 && (
         <ProductPhotos key={piece.id} name={piece.name} images={piece.images} labels={piece.imageLabels} />
       )}
-      <div role="group" aria-label={name + " collection views"} className="mx-5 mt-3 grid grid-cols-3 gap-1 rounded-lg bg-gray-100 p-1">
+      <div role="group" aria-label={name + " collection views"} className="mx-5 mt-3 grid grid-flow-col auto-cols-fr gap-1 rounded-lg bg-gray-100 p-1">
         {choices.map(choice => (
           <button key={choice} type="button" aria-pressed={choice === view} onClick={() => setView(choice)} className={`min-h-10 rounded-md text-sm font-semibold focus-visible:outline-red-600 ${choice === view ? "bg-white text-gray-950 shadow-sm" : "text-gray-600 hover:text-gray-950"}`}>{choice}</button>
         ))}

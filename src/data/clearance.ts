@@ -102,11 +102,9 @@ export const additionalClearanceOffers: AdditionalClearanceOffer[] = [
     "price": 998
   },
   {
-    name: "TEI Black Floor Mirror",
-    id: "8715-B",
-    photos: catalogPhotos("8715-B"),
+    name: "Black Tilting Floor Mirror",
     price: 199,
     status: "available",
-    description: "A full-length rectangular mirror in a black wood frame with a freestanding base. Measures 59 inches high, 22½ inches wide and 22 inches deep.",
+    description: "A full-length mirror with a wide black frame that tilts between two side supports on curved feet.",
   }
 ];

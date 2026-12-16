@@ -21,7 +21,7 @@ export default function ProductGallery({ category }: { category: string }) {
         ? "Model shown for reference. Mattress size may vary."
         : product.category === "dining"
           ? "Collection photo. Confirm the finish and chairs with the showroom."
-          : product.id === "3145"
+          : ["3145", "30901"].includes(product.id)
             ? "Sample arrangement. Ask which pieces are on display."
             : product.photoNote;
       return { ...product, images: [...images, ...product.images], imageLabels: [product.name, ...(product.imageLabels ?? [])], photoNote };

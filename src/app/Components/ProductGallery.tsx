@@ -14,7 +14,15 @@ export default function ProductGallery({ category }: { category: string }) {
     .map(product => {
       if (product.images.length) return product;
       const images = catalogPhotos(product.id);
-      return images.length ? { ...product, images, photoNote: product.category === "mattresses" ? "Model shown for reference. Mattress size may vary." : "Collection photo. Confirm the finish and chairs with the showroom." } : product;
+      if (!images.length) return product;
+      const photoNote = product.category === "mattresses"
+        ? "Model shown for reference. Mattress size may vary."
+        : product.category === "dining"
+          ? "Collection photo. Confirm the finish and chairs with the showroom."
+          : product.id === "3145"
+            ? "Sample arrangement. Ask which pieces are on display."
+            : product.photoNote;
+      return { ...product, images, photoNote };
     })
     .sort((first, second) => Number(Boolean(second.stagedPhoto)) - Number(Boolean(first.stagedPhoto)));
   const catalogItems = items.map(({ id, category, name, brand, description, images, imageLabels, photoNote, stagedPhoto, specifications, storeReference, collectionReference }) => ({

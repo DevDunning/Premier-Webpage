@@ -118,7 +118,7 @@ export default function CatalogBrowser({ items }: { items: CatalogItem[] }) {
         <p className="mt-3 max-w-3xl leading-relaxed text-gray-600">{mattresses ? <><strong>Order any mattress size.</strong> Sizes shown are the ones on display in our stores. Choose a model and ask about the size you need.</> : "Room photos may show coordinating pieces sold separately."}</p>
         <div className="mt-6 max-w-xl">
           <label htmlFor="catalog-search" className="block text-sm font-semibold text-gray-800">Find a product in this category</label>
-          <input type="search" id="catalog-search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Name, brand, finish or item number" className="mt-2 min-h-12 w-full rounded-lg border border-stone-400 bg-white px-4 py-3 text-gray-950 focus:outline-red-700" />
+          <input type="search" id="catalog-search" value={query} onChange={event => setQuery(event.target.value)} placeholder={mattresses ? "Search by model, brand or comfort" : "Name, brand, finish or item number"} className="mt-2 min-h-12 w-full rounded-lg border border-stone-400 bg-white px-4 py-3 text-gray-950 focus:outline-red-700" />
         </div>
         <div className="mt-4 flex flex-wrap items-end gap-4">
           <label className="text-sm font-semibold"><span id="label-brand">Brand</span>
@@ -152,7 +152,7 @@ export default function CatalogBrowser({ items }: { items: CatalogItem[] }) {
           <label className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={photosOnly} onChange={e => setPhotosOnly(e.target.checked)} />With photos</label>
           {(filtering || sort !== "featured") && <button type="button" onClick={reset} className="min-h-11 text-sm font-semibold text-red-700 underline">Reset filters</button>}
         </div>
-        <p role="status" className="mt-3 text-sm text-gray-700">{selection.length ? selection.length + (selection.length === 1 ? " item" : " items") : "No matches. Remove a filter or try a shorter search."}{(width || size) && " Only items with a recorded measurement or size are included."}</p>
+        <p role="status" className="mt-3 text-sm text-gray-700">{selection.length ? selection.length + (selection.length === 1 ? " item" : " items") : mattresses ? "No display matches. Clear the filters to choose a model and request your size." : "No matches. Remove a filter or try a shorter search."}{(width || size) && " Only items with a recorded measurement or size are included."}</p>
         {entries.length > 0 && (
           <div className="mt-8 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {entries.map(({ product, pair }) => pair

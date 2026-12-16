@@ -29,6 +29,30 @@ const sources = [
     "crushed-beige",
     "https://www.buddyrents.com/delta-furniture-sofa-and-loveseat-3000-22s-l-crushed-beige.html",
     "3000-22S"
+  ],
+  [
+    "3145",
+    "https://greatfurnituredeal.com/products/jackson-furniture-turner-3-piece-sectional-sofa-in-mushroom-3145-573-96-28-mus",
+    "3145",
+    "https://greatfurnituredeal.com/cdn/shop/files/3145_63_59_73_28_Turner_3pcSect_CktOtto_TopAngle_1174x700.jpg?v=1770381604"
+  ],
+  [
+    "70782",
+    "https://www.miskellys.com/product/man-wah-gray-swivel-glider-recliner-70782-l1-1ks-151203-1694686",
+    "70782",
+    "https://linqcdn.avbportal.com/images/9790cc87-4a8f-4d6a-898c-b8e129c1209c.jpg?h=600"
+  ],
+  [
+    "SHL3672T",
+    "https://www.lynchfurnitureauburn.com/tennessee-enterprises-shelton-dining-leg-table/shl3672t-1143/iteminformation.aspx",
+    "SHL3672T",
+    "https://images2.imgix.net/p4dbimg/1143/images/shl3672t.jpg?auto=format&bg=FFFFFF&fit=fill&fm=pjpg&h=576&trim=color&trimcolor=FFFFFF&trimtol=5&w=768"
+  ],
+  [
+    "212511",
+    "https://www.reesewarehouseinc.com/Jackson-Furniture-212511-1939-39-Avondale-Swivel-Glider-Recliner",
+    "212511",
+    "https://izumo.homesourcesystems.com/3/10977821_1773917477_/Image_Furn_3_8eb0aa4f-2381-11f1-be77-0ea9f21f2f33_212511193939_avondale_swivel_nutmeg_closed_angle1.jpg"
   ]
 ];
 const manifest = {};

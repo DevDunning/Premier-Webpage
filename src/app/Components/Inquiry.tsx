@@ -20,7 +20,7 @@ export default function Inquiry({ name, code, mattress, clearance, location }: P
   const [size, setSize] = useState("");
   const [notice, setNotice] = useState("");
   const reference = code ? " (#" + code + ")" : "";
-  const message = "Hi Premier! I'm interested in " + name + reference +
+  const message = "Hi Premier! I'm interested in " + (clearance ? "the clearance offer for " : "") + name + reference +
     (size.trim() ? " in " + size.trim() : "") +
     (clearance ? ". Is it still available? Which showroom has it, and what condition is it in?"
       : mattress ? ". Could you confirm pricing and order time?"
@@ -38,6 +38,7 @@ export default function Inquiry({ name, code, mattress, clearance, location }: P
       <button type="button" aria-haspopup="dialog" onClick={() => {
         setOpen(true);
         dialog.current?.showModal();
+        requestAnimationFrame(() => dialog.current?.querySelector("button")?.focus());
         trackEvent("inquiry_open", { item_id: code ?? name });
       }} className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl bg-red-700 px-4 py-3 text-sm font-semibold text-white hover:bg-red-800">
         {clearance ? "Check this offer" : mattress ? "Ask about a size" : "Ask about this item"}

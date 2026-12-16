@@ -65,6 +65,11 @@ h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+    will-change: auto;
+  }
+
   html {
     scroll-behavior: auto;
   }

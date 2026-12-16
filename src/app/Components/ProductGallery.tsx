@@ -1,3 +1,4 @@
+import { catalogPhotos } from "@/lib/catalogPhotos";
 import { products } from "@/data/products";
 import { getCategory } from "@/data/categories";
 import CatalogBrowser from "./CatalogBrowser";
@@ -10,6 +11,11 @@ export default function ProductGallery({ category }: { category: string }) {
     if (itemIds) return itemIds.includes(product.id);
     return product.category === category && !separateIds?.includes(product.id);
   })
+    .map(product => {
+      if (product.images.length) return product;
+      const images = catalogPhotos(product.id);
+      return images.length ? { ...product, images, photoNote: product.category === "mattresses" ? "Model shown for reference. Mattress size may vary." : "Collection photo. Confirm the finish and chairs with the showroom." } : product;
+    })
     .sort((first, second) => Number(Boolean(second.stagedPhoto)) - Number(Boolean(first.stagedPhoto)));
   const catalogItems = items.map(({ id, category, name, brand, description, images, imageLabels, photoNote, stagedPhoto, specifications, storeReference, collectionReference }) => ({
     id, category, name, brand, description, images, imageLabels, photoNote, stagedPhoto, specifications, storeReference, collectionReference,

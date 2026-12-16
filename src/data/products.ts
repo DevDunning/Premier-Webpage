@@ -1019,7 +1019,7 @@ export const products: GalleryProduct[] = [
     "category": "mattresses",
     "name": "iComfort Aspire Plush",
     "brand": "Serta",
-    "description": "A plush memory-foam mattress with a smooth top and a 14-inch profile. The showroom tag lists the queen mattress with flat and adjustable base options.",
+    "description": "A plush memory-foam mattress with a smooth top and a 14-inch profile. Ask about flat and adjustable base options.",
     "specifications": {
       "Size": "Queen",
       "Feel": "Plush",
@@ -4301,7 +4301,7 @@ export const products: GalleryProduct[] = [
     "brand": "Beautyrest",
     "category": "mattresses",
     "name": "Select Plush Pillow Top",
-    "description": "The showroom ticket identifies a queen mattress with a plush pillow top.",
+    "description": "A plush pillow top adds a soft, cushioned feel.",
     "images": [],
     "source": "",
     "specifications": {
@@ -4315,7 +4315,7 @@ export const products: GalleryProduct[] = [
     "brand": "Beautyrest",
     "category": "mattresses",
     "name": "Select Hybrid Firm Tight Top",
-    "description": "A queen-size hybrid with a firm feel and a tight-top surface, as recorded on the showroom ticket.",
+    "description": "A hybrid mattress with a firm feel and a smooth, tight-top surface.",
     "images": [],
     "source": "",
     "specifications": {

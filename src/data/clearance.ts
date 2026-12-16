@@ -1,3 +1,4 @@
+import { catalogPhotos } from "@/lib/catalogPhotos";
 export type ClearanceItem = {
   id: string;
   name: string;
@@ -8,6 +9,7 @@ export type ClearanceItem = {
   roomImage?: string;
   additionalImages?: string[];
   stagedPhoto?: boolean;
+  condition?: string;
   /** Fixed price in US dollars. */
   price: number;
   showroom?: "mckenzie" | "unionCity";
@@ -65,6 +67,9 @@ export type AdditionalClearanceOffer = {
   id?: string;
   description: string;
   photoPage?: string;
+  status: "available" | "sold";
+  showroom?: "mckenzie" | "unionCity";
+  condition?: string;
   photos?: string[];
   pieces?: {
     Sofa: string[];
@@ -76,26 +81,29 @@ export const additionalClearanceOffers: AdditionalClearanceOffer[] = [
   {
     "name": "HomeRun Gray Sofa & Loveseat Set",
     "description": "Two coordinating pieces in gray upholstery. The green-tag price covers the HomeRun sofa and loveseat together.",
-    "pieces": { Sofa: [], Loveseat: [] },
+    status: "available",
     "price": 1500
   },
   {
     "name": "Coaster Sofa & Loveseat Set",
     "description": "A Coaster sofa and coordinating loveseat, priced together as a two-piece clearance set.",
-    "pieces": { Sofa: [], Loveseat: [] },
+    status: "available",
     "price": 1698
   },
   {
     "name": "Crushed Beige Sofa & Loveseat Set",
+    photos: catalogPhotos("crushed-beige"),
     "photoPage": "https://www.buddyrents.com/delta-furniture-sofa-and-loveseat-3000-22s-l-crushed-beige.html",
     "description": "A sofa and matching loveseat in Crushed Beige upholstery. The listed price includes both pieces.",
-    "pieces": { Sofa: [], Loveseat: [] },
+    status: "available",
     "price": 998
   },
   {
     name: "TEI Black Floor Mirror",
     id: "8715-B",
+    photos: catalogPhotos("8715-B"),
     price: 199,
+    status: "available",
     description: "A full-length rectangular mirror in a black wood frame with a freestanding base. Measures 59 inches high, 22½ inches wide and 22 inches deep.",
   }
 ];

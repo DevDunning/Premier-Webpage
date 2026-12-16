@@ -1,3 +1,4 @@
+import Inquiry from "@/app/Components/Inquiry";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -85,7 +86,7 @@ export default async function ProductPage({ params }: Props) {
 
       <section aria-labelledby="product-contact" className="mt-10 rounded-2xl bg-stone-100 p-5 sm:p-8">
         <h2 id="product-contact" className="text-2xl font-bold">Ask a showroom about item {product.id}</h2>
-        <p className="mt-2 text-gray-700">Call for current price and availability.</p>
+        <div className="mt-4 max-w-sm"><Inquiry name={product.brand + " " + product.name} code={product.id} /></div>
         <div className="mt-5 grid gap-5 md:grid-cols-2">
           {showrooms.map(showroom => (
             <article key={showroom.slug} className="rounded-xl border border-gray-200 bg-white p-5">

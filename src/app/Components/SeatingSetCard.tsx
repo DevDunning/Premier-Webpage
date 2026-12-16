@@ -1,5 +1,6 @@
 "use client";
 
+import Inquiry from "@/app/Components/Inquiry";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -58,12 +59,12 @@ export default function SeatingSetCard({ name, cover, sofa, loveseat }: Props) {
           ) : (
             <>
               <p className="font-semibold text-gray-900"><PieceName item={piece} /></p>
-              <p>{piece.description}</p>{!piece.images.length && <p className="mt-2">Photo pending</p>}{piece.photoNote && <p className="mt-2">{piece.photoNote}</p>}
+              <p>{piece.description}</p>{piece.photoNote && <p className="mt-2">{piece.photoNote}</p>}
               {piece.specifications && <dl className="mt-3">{Object.entries(piece.specifications).map(([label, value]) => <div key={label} className="mt-1"><dt className="inline font-semibold">{label} </dt><dd className="inline">{value}</dd></div>)}</dl>}
             </>
           )}
         </div>
-        <div className="mt-auto pt-5"><Link href="#category-showrooms" className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-red-600 px-4 py-3 text-sm font-semibold text-white hover:bg-red-700">Contact a Showroom</Link></div>
+        <div className="mt-auto pt-5"><Inquiry name={view === "Set" ? title : piece.brand + " " + piece.name} code={view === "Set" ? sofa.id + " / " + loveseat.id : piece.id} /></div>
       </div>
     </article>
   );

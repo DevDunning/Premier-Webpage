@@ -1,5 +1,6 @@
 "use client";
 
+import Inquiry from "@/app/Components/Inquiry";
 import SeatingSetCard from "./SeatingSetCard";
 import { seatingSets } from "@/data/seatingSets";
 import { productPagePath } from "@/lib/product-pages";
@@ -40,16 +41,14 @@ function ProductCard({ product }: { product: CatalogItem }) {
           <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-gray-200 pt-3 text-sm">
             {Object.entries(product.specifications).map(([label, value]) => (
               <div key={label}>
-                <dt className="font-semibold text-gray-800">{label}</dt>
+                <dt className="font-semibold text-gray-800">{label === "Size" && product.category === "mattresses" ? "On display" : label}</dt>
                 <dd className="text-gray-600">{value}</dd>
               </div>
             ))}
           </dl>
         )}
         <div className="mt-auto pt-5">
-          <Link href="#category-showrooms" className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-red-700 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-50">
-            Ask about this item
-          </Link>
+          <Inquiry name={product.brand + " " + (product.category === "mattresses" ? product.name.split(" · ")[0].replace(/ Queen$/, "") : product.name)} code={product.id} mattress={product.category === "mattresses"} />
         </div>
       </div>
     </article>
@@ -64,6 +63,7 @@ export default function CatalogBrowser({ items }: { items: CatalogItem[] }) {
   const [width, setWidth] = useState("");
   const [sort, setSort] = useState("featured");
   const [photosOnly, setPhotosOnly] = useState(false);
+  const mattresses = items.some(item => item.category === "mattresses");
   const brands = [...new Set(items.map(item => item.brand))].sort((a, b) => a.localeCompare(b));
   const types = [...new Set(items.flatMap(item => {
     const type = item.specifications?.["Item type"];
@@ -115,7 +115,7 @@ export default function CatalogBrowser({ items }: { items: CatalogItem[] }) {
     <section id="product-gallery" aria-labelledby="gallery-heading" className="scroll-mt-24 bg-white py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-6">
         <h2 id="gallery-heading" className="text-3xl font-bold text-gray-950">Browse Products</h2>
-        <p className="mt-3 max-w-3xl leading-relaxed text-gray-600">Call either showroom with the item number for current availability, options, and pricing. Room photos may show coordinating pieces sold separately.</p>
+        <p className="mt-3 max-w-3xl leading-relaxed text-gray-600">{mattresses ? <><strong>Order any mattress size.</strong> Sizes shown are the ones on display in our stores. Choose a model and ask about the size you need.</> : "Room photos may show coordinating pieces sold separately."}</p>
         <div className="mt-6 max-w-xl">
           <label htmlFor="catalog-search" className="block text-sm font-semibold text-gray-800">Find a product in this category</label>
           <input type="search" id="catalog-search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Name, brand, finish or item number" className="mt-2 min-h-12 w-full rounded-lg border border-stone-400 bg-white px-4 py-3 text-gray-950 focus:outline-red-700" />
@@ -134,9 +134,9 @@ export default function CatalogBrowser({ items }: { items: CatalogItem[] }) {
               </select>
             </label>
           )}
-          {availableSizes.length > 0 && <label className="text-sm font-semibold"><span id="label-size">Bed size</span>
+          {availableSizes.length > 0 && <label className="text-sm font-semibold"><span id="label-size">{mattresses ? "Size on display" : "Bed size"}</span>
             <select aria-labelledby="label-size" value={size} onChange={e => setSize(e.target.value)} className={controlStyle}>
-              <option value="">All sizes</option>{availableSizes.map(value => <option key={value}>{value}</option>)}
+              <option value="">{mattresses ? "All display sizes" : "All sizes"}</option>{availableSizes.map(value => <option key={value}>{value}</option>)}
             </select>
           </label>}
           {hasWidths && <label className="text-sm font-semibold"><span id="label-width">Maximum width</span>

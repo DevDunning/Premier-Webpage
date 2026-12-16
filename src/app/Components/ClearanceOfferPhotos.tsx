@@ -15,6 +15,7 @@ export default function ClearanceOfferPhotos({ offer }: { offer: AdditionalClear
     ...(offer.pieces?.Loveseat ?? []),
   ])];
   const photos = view === "Set" ? setPhotos : offer.pieces?.[view] ?? [];
+  if (!setPhotos.length) return null;
   return (
     <>
       {photos.length > 0 && (
@@ -22,14 +23,14 @@ export default function ClearanceOfferPhotos({ offer }: { offer: AdditionalClear
       )}
       {offer.pieces && (
         <div role="group" aria-label={`${offer.name} views`} className="mt-3 grid grid-cols-3 gap-1 rounded-lg bg-gray-100 p-1">
-          {views.map(choice => (
+          {views.filter(choice => choice === "Set" || offer.pieces?.[choice]?.length).map(choice => (
             <button key={choice} type="button" onClick={() => setView(choice)} aria-pressed={view === choice} className={`min-h-11 rounded-md px-1 text-sm font-semibold ${view === choice ? "bg-white text-gray-950 shadow-sm" : "text-gray-700 hover:text-gray-950"}`}>
               {choice}
             </button>
           ))}
         </div>
       )}
-      {photos.length === 0 && <p aria-live="polite" className="mt-2 text-sm text-gray-600">{view === "Set" ? "Showroom photos pending" : `${view} photo pending`}</p>}
+
     </>
   );
 }

@@ -52,7 +52,7 @@ export const categories: FurnitureCategory[] = [
     summary:
       "Compare trusted mattress brands, comfort levels, and sleep solutions in person.",
     introduction:
-      "Choosing a mattress is personal. Our team can help you compare comfort, construction, and support options from trusted brands available in our showrooms and by special order.",
+      "Try the models on our showroom floor and compare comfort, support and construction. We can order any size.",
     highlights: [
       "Multiple comfort and support options",
       "Trusted national mattress brands",

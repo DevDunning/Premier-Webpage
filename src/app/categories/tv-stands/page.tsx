@@ -1,10 +1,5 @@
-import CategoryComingSoon from "@/app/Components/CategoryComingSoon";
-import { getCategory } from "@/data/categories";
+import { permanentRedirect } from "next/navigation";
 
-import { categoryMetadata } from "@/lib/seo";
-
-export const metadata = categoryMetadata("tv-stands");
-
-export default function CategoryPage() {
-  return <CategoryComingSoon category={getCategory("tv-stands")} />;
+export default function FormerTVCategory() {
+  permanentRedirect("/categories/living-room");
 }

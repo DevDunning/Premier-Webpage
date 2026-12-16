@@ -28,7 +28,7 @@ async function getProduct(params: Props["params"]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProduct(params);
   const title = `${product.name} | Premier Furniture`;
-  const description = `${product.description} Ask Premier Furniture in McKenzie or Union City, TN about item ${product.id}.`;
+  const description = `Explore the ${product.name} (${product.id}). Call Premier Furniture in McKenzie or Union City, TN for pricing and availability.`;
   const url = productPagePath(product.id);
   return {
     title, description, alternates: { canonical: url },

@@ -24,13 +24,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const showroom = await getShowroom(params);
   const city = showroom.shortName;
   const title = `Furniture and Mattress Store in ${city}, TN | Premier Furniture`;
-  const description = `Visit Premier Furniture in ${city}, Tennessee. Get showroom hours, directions and the phone number, and browse furniture and mattresses before you visit.`;
+  const description = `Visit Premier Furniture in ${city}, Tennessee. Find hours, directions and contact details for our furniture and mattress showroom.`;
   const url = showroomPath(showroom);
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: "website", siteName: "Premier Furniture" },
+    openGraph: { title, description, url, type: "website", siteName: "Premier Furniture", images: [{ url: "/images/logo.png", alt: "Premier Furniture" }] },
   };
 }
 

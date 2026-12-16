@@ -180,24 +180,6 @@ export const categories: FurnitureCategory[] = [
       "195-055"
     ]
   },
-  {
-    "slug": "tv-stands",
-    "title": "TV Stands & Entertainment Centers",
-    "image": "/images/products/W808-68-room.jpg",
-    "imageAlt": "Ashley Camdill TV stand in a furnished room",
-    "summary": "Explore media furniture and compare cabinet widths.",
-    "introduction": "Measure the space along the wall and the span of your TV feet. Use the cabinet measurements where listed to check your fit.",
-    "highlights": [
-      "TV stands",
-      "Entertainment centers",
-      "Cabinet dimensions"
-    ],
-    "itemIds": [
-      "W808-68",
-      "W2616"
-    ],
-    "eyebrow": ""
-  },
 ];
 
 export function getCategory(slug: string) {

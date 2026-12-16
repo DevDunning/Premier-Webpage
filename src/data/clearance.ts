@@ -25,6 +25,7 @@ export const clearanceItems: ClearanceItem[] = [
     "imageAlt": "Boxberg Bark loveseat in a furnished living room",
     "stagedPhoto": true,
     "additionalImages": [
+      ...catalogPhotos("3380294"),
       "/images/products/clearance-33802-94-SW-P1-KO.webp",
       "/images/products/clearance-33802-94-OPEN-SW-P1-KO.webp"
     ],
@@ -39,6 +40,7 @@ export const clearanceItems: ClearanceItem[] = [
     "image": "/images/clearance/8200115-retailer.jpg",
     "imageAlt": "Ashley Yacolt power reclining sofa in Fog gray",
     "imageSource": "https://bloomsflooringfurniture.com/reclining-sofas",
+    additionalImages: catalogPhotos("8200115"),
     "roomImage": "/images/clearance/8200115-alternate.webp",
     "price": 1388,
     "status": "available"
@@ -50,6 +52,7 @@ export const clearanceItems: ClearanceItem[] = [
     "image": "/images/products/clearance-parklon-5.webp",
     "imageAlt": "Parklon blue microfiber recliner in a furnished room",
     "additionalImages": [
+      ...catalogPhotos("59476"),
       "/images/products/clearance-parklon-2.webp",
       "/images/products/clearance-parklon-4.webp",
       "/images/products/clearance-parklon-3.webp"

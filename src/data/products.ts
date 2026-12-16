@@ -2107,7 +2107,7 @@ export const products: GalleryProduct[] = [
     "name": "Beckley Steel Rocker Recliner",
     "category": "recliners",
     "brand": "Catnapper",
-    "description": "A pub-back rocker with two cupholders. The catalog shows the Steel version reclined in front and Walnut behind it.",
+    "description": "A pub-back rocker with two cupholders.",
     "images": [
       "/images/products/catnapper-beckley-colors.webp",
       "/images/products/catnapper-beckley-steel-swatch.webp"
@@ -2126,7 +2126,7 @@ export const products: GalleryProduct[] = [
     "name": "Brody Slate Rocker Recliner",
     "category": "recliners",
     "brand": "Catnapper",
-    "description": "A chenille rocker with a generously padded back. Slate is the reclined chair on the right, tagged fabric 1506-18.",
+    "description": "A chenille rocker with a generously padded back. Shown in Slate fabric 1506-18.",
     "images": [
       "/images/products/catnapper-brody-colors.webp",
       "/images/products/catnapper-brody-slate-swatch.webp"
@@ -2144,7 +2144,7 @@ export const products: GalleryProduct[] = [
     "name": "Soother Chocolate Power Lift Recliner",
     "category": "recliners",
     "brand": "Catnapper",
-    "description": "A power lift chair with heat, massage and a waterfall back. Chocolate is the center upright chair in the catalog photo.",
+    "description": "A power lift chair with heat, massage and a waterfall back.",
     "images": [
       "/images/products/catnapper-soother-colors.webp",
       "/images/products/catnapper-soother-chocolate-swatch.webp"
@@ -2163,7 +2163,7 @@ export const products: GalleryProduct[] = [
     "name": "Oliver Dusk Dual-Motor Lift Recliner",
     "category": "recliners",
     "brand": "Catnapper",
-    "description": "A dual-motor lift recliner with an extended ottoman. Dusk is shown on the left alongside the warmer Sunset finish.",
+    "description": "A dual-motor lift recliner with an extended ottoman.",
     "images": [
       "/images/products/catnapper-oliver-colors.webp",
       "/images/products/catnapper-oliver-dusk-swatch.webp"
@@ -2199,7 +2199,7 @@ export const products: GalleryProduct[] = [
     "name": "Daly Chateau Recliner",
     "category": "recliners",
     "brand": "Catnapper",
-    "description": "Pillow-soft chaise seating in Chateau polyester, fabric 1622-29. Chateau is the light tan chair in the manufacturer’s lineup.",
+    "description": "Pillow-soft chaise seating in Chateau polyester, fabric 1622-29.",
     "images": [
       "/images/products/catnapper-daly-upholstery.webp",
       "/images/products/catnapper-daly-chateau-swatch.webp"
@@ -2218,7 +2218,7 @@ export const products: GalleryProduct[] = [
     "name": "Daly Cobblestone Recliner",
     "category": "recliners",
     "brand": "Catnapper",
-    "description": "Cobblestone upholstery, fabric 1622-28, with a cushioned chaise seat. The gray chair on the left shows this finish.",
+    "description": "Cobblestone upholstery, fabric 1622-28, with a cushioned chaise seat.",
     "images": [
       "/images/products/catnapper-daly-cobblestone-swatch.webp",
       "/images/products/catnapper-daly-upholstery.webp"

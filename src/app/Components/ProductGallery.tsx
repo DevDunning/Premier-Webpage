@@ -12,17 +12,19 @@ export default function ProductGallery({ category }: { category: string }) {
     return product.category === category && !separateIds?.includes(product.id);
   })
     .map(product => {
-      if (product.images.length) return product;
       const images = catalogPhotos(product.id);
       if (!images.length) return product;
-      const photoNote = product.category === "mattresses"
+      const photoNote = product.id === "75115" ? "Model photo shows a sample finish. The showroom island has a green base."
+        : product.id === "4891" ? "Shown in Walnut. Ask about the finish on display."
+        : product.id.startsWith("LV4220") ? "Knoxville collection shown. Ask about the configuration on display."
+        : product.category === "mattresses"
         ? "Model shown for reference. Mattress size may vary."
         : product.category === "dining"
           ? "Collection photo. Confirm the finish and chairs with the showroom."
           : product.id === "3145"
             ? "Sample arrangement. Ask which pieces are on display."
             : product.photoNote;
-      return { ...product, images, photoNote };
+      return { ...product, images: [...images, ...product.images], imageLabels: [product.name, ...(product.imageLabels ?? [])], photoNote };
     })
     .sort((first, second) => Number(Boolean(second.stagedPhoto)) - Number(Boolean(first.stagedPhoto)));
   const catalogItems = items.map(({ id, category, name, brand, description, images, imageLabels, photoNote, stagedPhoto, specifications, storeReference, collectionReference }) => ({

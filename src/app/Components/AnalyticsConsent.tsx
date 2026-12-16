@@ -10,6 +10,16 @@ const MEASUREMENT_ID = "G-9RWME1XVX6";
 
 type ConsentChoice = "accepted" | "declined" | null;
 
+function updateConsent(choice: Exclude<ConsentChoice, null>) {
+  Reflect.set(window, `ga-disable-${MEASUREMENT_ID}`, choice === "declined");
+  window.gtag?.("consent", "update", {
+    analytics_storage: choice === "accepted" ? "granted" : "denied",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+  });
+}
+
 function removeAnalyticsCookies() {
   const analyticsCookies = document.cookie
     .split(";")
@@ -25,10 +35,17 @@ function removeAnalyticsCookies() {
 export default function AnalyticsConsent() {
   const [choice, setChoice] = useState<ConsentChoice>(null);
   const [isOpen, setIsOpen] = useState(false);
+  const [isPublicDomain, setIsPublicDomain] = useState(false);
 
   useEffect(() => {
     const loadSavedChoice = () => {
-      const savedChoice = window.localStorage.getItem(CONSENT_KEY);
+      setIsPublicDomain(["premier.furniture", "www.premier.furniture"].includes(window.location.hostname));
+      let savedChoice: string | null = null;
+      try {
+        savedChoice = window.localStorage.getItem(CONSENT_KEY);
+      } catch {
+        // Visitors can still make a choice when browser storage is blocked.
+      }
 
       if (savedChoice === "accepted" || savedChoice === "declined") {
         setChoice(savedChoice);
@@ -49,24 +66,23 @@ export default function AnalyticsConsent() {
   }, []);
 
   const saveChoice = (nextChoice: Exclude<ConsentChoice, null>) => {
-    window.localStorage.setItem(CONSENT_KEY, nextChoice);
+    try {
+      window.localStorage.setItem(CONSENT_KEY, nextChoice);
+    } catch {
+      // Honor the current choice for this page even without browser storage.
+    }
+    updateConsent(nextChoice);
     setChoice(nextChoice);
     setIsOpen(false);
 
     if (nextChoice === "declined") {
-      window.gtag?.("consent", "update", {
-        analytics_storage: "denied",
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-      });
       removeAnalyticsCookies();
     }
   };
 
   return (
     <>
-      {choice === "accepted" && (
+      {isPublicDomain && choice === "accepted" && (
         <>
           <Script
             src={`https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`}

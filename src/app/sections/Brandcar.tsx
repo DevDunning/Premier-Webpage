@@ -1,19 +1,6 @@
 import Image from "next/image";
 import { brands } from "@/data/brands";
 
-const weightMap: Record<string, string> = {
-  Serta: "h-10",
-  "Tempur-Pedic": "h-10",
-  Beautyrest: "h-12",
-  Catnapper: "h-12",
-  Mayo: "h-12",
-  Ashley: "h-14",
-  Bassett: "h-11",
-  "Best Home Furnishings": "h-11",
-  Helix: "h-10",
-  "Capital Bedding": "h-10",
-};
-
 function BrandList({ duplicate = false }: { duplicate?: boolean }) {
   return (
     <ul
@@ -23,18 +10,17 @@ function BrandList({ duplicate = false }: { duplicate?: boolean }) {
       {brands.map((brand) => (
         <li
           key={brand.name}
-          className="flex min-h-28 w-44 shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:w-48 lg:w-52"
+          className="flex h-40 w-60 shrink-0 flex-col items-center justify-center gap-4 rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
         >
           <Image
             src={brand.logo}
             alt={duplicate ? "" : brand.name}
-            width={176}
+            width={192}
             height={80}
-            sizes="208px"
-            className={`${
-              weightMap[brand.name] || "h-10"
-            } w-auto max-w-full object-contain`}
+            unoptimized
+            className="h-20 w-48 object-contain"
           />
+          <span className="text-center text-xs font-semibold tracking-wide text-gray-600">{brand.name}</span>
         </li>
       ))}
     </ul>

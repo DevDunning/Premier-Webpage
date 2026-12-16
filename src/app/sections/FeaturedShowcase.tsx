@@ -137,7 +137,7 @@ export default function FeaturedShowcase() {
                     href={showroom.phone}
                     onClick={() =>
                       trackEvent("call_click", {
-                        location: showroom.shortName.toLowerCase(),
+                        location: showroom.slug,
                       })
                     }
                     className="rounded-xl bg-red-600 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-red-700"
@@ -151,7 +151,7 @@ export default function FeaturedShowcase() {
                     rel="noopener noreferrer"
                     onClick={() =>
                       trackEvent("directions_click", {
-                        location: showroom.shortName.toLowerCase(),
+                        location: showroom.slug,
                       })
                     }
                     className="rounded-xl border border-gray-300 px-4 py-3 text-center text-sm font-semibold text-gray-900 transition hover:bg-gray-100"

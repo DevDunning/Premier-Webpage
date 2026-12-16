@@ -1,5 +1,22 @@
-import {categories} from "@/data/categories";
-import {brands,items,stores,slugify} from "@/data/showroom";
-export default function sitemap(){
- return ["",...categories.map(c=>"categories/"+c.slug),...brands.map(b=>"brands/"+slugify(b)),...items.map(i=>"pieces/"+i.slug),...stores.map(s=>"visit/"+slugify(s.shortName))].map(path=>({url:"https://www.premier.furniture/"+path}));
+import { MetadataRoute } from "next";
+import { categories } from "@/data/categories";
+import { isMaintenanceMode } from "@/lib/maintenance";
+import { priorityProductIds, productPagePath } from "@/lib/product-pages";
+import { showrooms } from "@/lib/locations";
+import { showroomPath, siteUrl } from "@/lib/seo";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  if (isMaintenanceMode) return [];
+
+  return [
+    {
+      url: `${siteUrl}/`,
+    },
+    { url: `${siteUrl}/clearance` },
+    ...showrooms.map(showroom => ({ url: siteUrl + showroomPath(showroom) })),
+    ...priorityProductIds.map(id => ({ url: siteUrl + productPagePath(id) })),
+    ...categories.map((category) => ({
+      url: `${siteUrl}/categories/${category.slug}`,
+    })),
+  ];
 }

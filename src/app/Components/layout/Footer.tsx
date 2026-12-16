@@ -34,6 +34,10 @@ export default function Footer() {
                 Categories
               </Link>
 
+              <Link href="/clearance" className="hover:text-black">
+                Clearance
+              </Link>
+
               <Link href="/#services" className="hover:text-black">
                 Services
               </Link>

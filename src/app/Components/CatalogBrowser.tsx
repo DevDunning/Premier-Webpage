@@ -1,5 +1,6 @@
 "use client";
 
+import ImagesComingSoon from "@/app/Components/ImagesComingSoon";
 import Inquiry from "@/app/Components/Inquiry";
 import SeatingSetCard from "./SeatingSetCard";
 import { seatingSets } from "@/data/seatingSets";
@@ -163,7 +164,7 @@ export default function CatalogBrowser({ items }: { items: CatalogItem[] }) {
           </div>
         )}
         {additional.length > 0 && (
-          <details key={filtering ? "search" : "browse"} open={filtering || entries.length === 0 || undefined} className="mt-8 rounded-2xl border border-gray-200 bg-stone-50 p-4 sm:p-6">
+          <details key={filtering ? "search" : "browse"} open className="mt-8 rounded-2xl border border-gray-200 bg-white p-4 sm:p-6">
             <summary className="min-h-11 cursor-pointer rounded-md py-2 text-lg font-bold text-gray-950">More showroom options ({additional.length})</summary>
             <ul className="mt-3 divide-y divide-stone-200">
               {additional.map(({ product, pair }) => {
@@ -171,11 +172,12 @@ export default function CatalogBrowser({ items }: { items: CatalogItem[] }) {
                 const name = pair ? pair.name + " Sofa & Loveseat" : product.name;
                 return <li key={product.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
                   <div className="max-w-lg"><p className="text-xs font-semibold text-stone-600">{product.brand} · {code}</p>
-                    <h3 className="mt-1 font-bold">{name}</h3>
-                    <p className="mt-1 text-sm text-stone-700">{pair ? "Available to inquire about together or separately." : product.description}</p>
+                    <h3 className="my-1.5 font-bold">{name}</h3>
+                    <ImagesComingSoon />
+                    <p className="mt-1 text-sm text-stone-700">{pair ? "Ask about the set or either piece." : product.description}</p>
                     {!pair && product.specifications && <p className="mt-1 text-sm text-stone-600">{Object.values(product.specifications).join(" · ")}</p>}
                   </div>
-                  <div className="w-full sm:w-52"><Inquiry name={name.split(" · ")[0]} code={code} mattress={mattresses} /></div>
+                  <div className="w-full sm:w-52"><Inquiry name={product.brand + " " + name.split(" · ")[0]} code={code} mattress={mattresses} /></div>
                 </li>;
               })}
             </ul>

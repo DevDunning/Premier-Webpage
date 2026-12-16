@@ -1,3 +1,4 @@
+import ImagesComingSoon from "@/app/Components/ImagesComingSoon";
 import Inquiry from "@/app/Components/Inquiry";
 import ClearanceOfferPhotos from "../Components/ClearanceOfferPhotos";
 import ProductPhotos from "../Components/ProductPhotos";
@@ -23,10 +24,10 @@ export default function Clearance({ fullPage = false }: { fullPage?: boolean }) 
           </div>
           <Link href="#contact" className="inline-flex min-h-11 shrink-0 items-center gap-2 font-semibold text-red-600 hover:text-red-700">Contact a showroom <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
         </div>
-        {clearanceItems.length === 0 ? (
+        {clearanceItems.length + additionalClearanceOffers.length === 0 ? (
           <div className="mt-10 rounded-2xl border border-gray-200 border-t-4 border-t-red-600 bg-white p-8 shadow-sm sm:p-10">
             <h3 className="text-xl font-bold text-gray-950">Clearance listings are on the way</h3>
-            <p className="mt-3 max-w-2xl leading-relaxed text-gray-600">We&apos;re preparing photos, product details, and prices for this section. In the meantime, call or visit either showroom to ask about current clearance availability.</p>
+            <p className="mt-3 max-w-2xl leading-relaxed text-gray-600">Call either showroom to ask about current green-tag offers.</p>
           </div>
         ) : (
           <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -36,7 +37,7 @@ export default function Clearance({ fullPage = false }: { fullPage?: boolean }) 
                 <article key={item.id} className="flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
                   <ProductPhotos images={[item.image, ...(item.additionalImages ?? []), ...(item.roomImage ? [item.roomImage] : [])]} name={item.name} labels={[item.imageAlt]} />
                   <div className="flex flex-1 flex-col p-6">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">{showroom?.name ?? "Confirm location & condition"}</p>
+                    {showroom && <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">{showroom.name}</p>}
                     <h3 className="mt-2 text-xl font-bold text-gray-950">{item.name}</h3>
                     <p className="mt-2 text-xs text-gray-500">Item # {item.id}</p>
                     <p className="mt-3 text-sm leading-relaxed text-gray-600">{item.description}</p>
@@ -68,12 +69,13 @@ export default function Clearance({ fullPage = false }: { fullPage?: boolean }) 
           <ul className="mt-4 grid gap-4 sm:grid-cols-2">
             {other.map(offer => (
               <li key={offer.name} className="flex flex-col rounded-xl border border-gray-200 p-4 sm:p-5">
-                <h3 className="font-semibold text-gray-950">{offer.name}</h3>
+                <ImagesComingSoon />
+                <h3 className="mt-3 font-semibold text-gray-950">{offer.name}</h3>
                 {offer.id && <p className="mt-1 text-sm text-gray-600">Item # {offer.id}</p>}
 
                 <p className="mt-2 text-sm leading-relaxed text-gray-700">{offer.description}</p>
                 <p className="mt-3 font-bold tabular-nums text-emerald-800">{currency.format(offer.price)}</p>
-                <p className="mt-2 text-sm text-gray-600">{offer.showroom ? locations[offer.showroom].name : "Confirm location & condition"}{offer.condition && " · " + offer.condition}</p>
+                <p className="mt-2 text-sm text-gray-600">{[offer.showroom && locations[offer.showroom].name, offer.condition].filter(Boolean).join(" · ")}</p>
                 <div className="mt-auto pt-4">{offer.status === "sold" ? <strong>Sold</strong> : <Inquiry name={offer.name} clearance code={offer.id} location={offer.showroom ? locations[offer.showroom].slug : undefined} />}</div>
               </li>
             ))}

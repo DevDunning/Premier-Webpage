@@ -1,5 +1,6 @@
 "use client";
 
+import ImagesComingSoon from "@/app/Components/ImagesComingSoon";
 import Inquiry from "@/app/Components/Inquiry";
 import Image from "next/image";
 import Link from "next/link";
@@ -52,7 +53,7 @@ export default function SeatingSetCard({ name, cover, sofa, loveseat }: Props) {
         <div aria-live="polite" className="mt-3 text-sm leading-relaxed text-gray-600">
           {view === "Set" ? (
             <div className="space-y-3">
-              {[sofa, loveseat].map(item => <div key={item.id}><p className="font-semibold text-gray-900"><PieceName item={item} /></p><p>{item.description}</p></div>)}
+              {[sofa, loveseat].map(item => <div key={item.id}><p className="font-semibold text-gray-900"><PieceName item={item} /></p>{!item.images.length && <ImagesComingSoon />}<p>{item.description}</p></div>)}
             </div>
           ) : (
             <>

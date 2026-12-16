@@ -42,11 +42,11 @@ export default function Footer() {
                 Services
               </Link>
 
-              <Link href="/#why-us" className="hover:text-black">
-                Why Us
+              <Link href="/#brands" className="hover:text-black">
+                Brands
               </Link>
 
-              <Link href="/#store-cta" className="hover:text-black">
+              <Link href="/#contact" className="hover:text-black">
                 Showrooms
               </Link>
             </div>

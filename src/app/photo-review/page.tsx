@@ -44,6 +44,11 @@ export default function PhotoReview() {
     ...clearanceItems.map(c => ({ id:c.id, name:c.name, group:"Clearance", images:[c.image,...(c.additionalImages ?? []),...(c.roomImage ? [c.roomImage] : [])] })),
     ...additionalClearanceOffers.map(c => ({ id:c.id ?? (c.photoPage ? "crushed-beige" : "Offer · $" + c.price), name:c.name, group:"Clearance", images:c.photos ?? [] })),
   ];
+  const weekly: string[][] = [
+    ["Action", "Department", "Store reference", "Brand", "Product", "Display size", "Showroom / warehouse", "Availability", "Clearance price only", "Photo status", "Factory model", "Fabric / finish", "Retailer photo link", "Corrections / notes"],
+    ...products.map((p,i) => ["", regular[i].group, p.id, p.brand, p.name, p.specifications?.Size ?? "", "", "", "", regular[i].images.length ? "On file" : "Images coming soon", "", p.specifications?.["Showroom color"] ?? p.specifications?.Finish ?? "", "", ""]),
+    ...[...clearanceItems, ...additionalClearanceOffers].map((item,i) => ["", "Clearance", item.id ?? "", "", item.name, "", item.showroom === "unionCity" ? "Union City" : item.showroom === "mckenzie" ? "McKenzie" : "", item.status, String(item.price), offers[i].images.length ? "On file" : "Images coming soon", "", "", "", item.condition ?? ""]),
+  ];
   const missing = regular.filter(r => !r.images.length);
   const review = new Set(sources.filter(s => s.review).map(s => s.id));
   const tasks = [...offers.filter(r => !r.images.length), ...missing].map(r => {
@@ -61,7 +66,7 @@ export default function PhotoReview() {
     <p className="text-sm font-bold uppercase tracking-wide text-red-700">Preview only</p>
     <h1 className="mt-2 text-4xl font-bold">Catalog photo review</h1>
     <p className="mt-3 text-stone-700">Photo references in this build · {regular.length - missing.length} of {regular.length} regular items and {offers.filter(r => r.images.length).length} of {offers.length} clearance offers. Open a photo to inspect it at full size.</p>
-    <PhotoTasks rows={tasks} />
+    <PhotoTasks rows={tasks} weekly={weekly} />
     <PhotoGroup title="Clearance" rows={offers}/>
     <PhotoGroup title="Check these model numbers" rows={regular.filter(r => review.has(r.id))}/>
     <PhotoGroup title="New catalog photos" rows={regular.filter(r => catalogPhotos(r.id).length)}/>

@@ -1,12 +1,8 @@
 import Hero from "./sections/Hero";
-import TrustBar from "./sections/TrustBar";
-import Promotions from "./sections/Promotions";
 import Clearance from "./sections/Clearance";
 import BrandCarousel from "./sections/Brandcar";
 import Categories from "./sections/Categories";
-import FeaturedShowcase from "./sections/FeaturedShowcase";
 import Services from "./sections/Services";
-import WhyUs from "./sections/WhyUs";
 import Contact from "./sections/Contact";
 import { homeDescription, siteUrl } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -45,13 +41,9 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
       <Hero />
       <Categories />
-      <TrustBar />
-      <Promotions />
       <Clearance />
       <BrandCarousel />
-      <FeaturedShowcase />
       <Services />
-      <WhyUs />
       <Contact />
     </main>
   );

@@ -10,7 +10,6 @@ const navigation = [
   { label: "Clearance", href: "/clearance" },
   { label: "Brands", href: "/#brands" },
   { label: "Services", href: "/#services" },
-  { label: "Contact", href: "/#contact" },
 ];
 
 export default function Navbar() {
@@ -57,7 +56,7 @@ export default function Navbar() {
 
         <div className="hidden lg:block">
           <Link
-            href="/#store-cta"
+            href="/#contact"
             className="rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700"
           >
             Find a Showroom
@@ -99,7 +98,7 @@ export default function Navbar() {
             ))}
 
             <Link
-              href="/#store-cta"
+              href="/#contact"
               onClick={() => setIsOpen(false)}
               className="mt-2 rounded-xl bg-red-600 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-red-700"
             >

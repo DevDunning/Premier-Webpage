@@ -17,15 +17,13 @@ export default function Contact() {
           __html: JSON.stringify(showroomSchema).replace(/</g, "\\u003c"),
         }}
       />
-      <div className="mx-auto max-w-5xl px-6 py-20 text-center">
+      <div id="store-cta" className="mx-auto max-w-5xl px-6 py-20 text-center">
         <h2 className="text-3xl font-bold sm:text-4xl">
           Visit Our West Tennessee Showrooms
         </h2>
 
         <p className="mx-auto mt-4 max-w-2xl text-gray-300">
-          Contact our McKenzie or Union City showroom for current inventory,
-          special orders, delivery questions, and financing options subject to
-          approval.
+          Call McKenzie or Union City to check availability before you visit.
         </p>
 
         <div className="mt-10 grid gap-5 text-left md:grid-cols-2">

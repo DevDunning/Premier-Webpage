@@ -20,3 +20,18 @@ await check("/sitemap.xml", [base + "/clearance", base + "/categories/recliners"
 await check("/robots.txt", [base + "/sitemap.xml"]);
 for (const slug of ["mckenzie", "union-city"]) await check("/showrooms/" + slug, ["tel:+1731"]);
 console.log("Verified public storefront and", paths.size, "categories");
+
+const mattress = await check("/categories/mattresses", ["beautyrestbase.png"]);
+for (const body of [html, mattress]) {
+  const image = body.match(/<img[^>]*beautyrestbase\.png[^>]*>/)?.[0];
+  assert.ok(image?.includes('max-md:scale-[1.32]') && image.includes('object-cover') && !image.includes('scale-down'));
+  const href = image.match(/ src="([^"]+)"/)[1].replaceAll("&amp;", "&");
+  const res = await fetch(new URL(href, base));
+  assert.ok(res.ok && res.headers.get("content-type")?.startsWith("image/"));
+  assert.ok((await res.arrayBuffer()).byteLength > 1500);
+}
+const cssUrls = [...html.matchAll(/<link[^>]*href="([^"]+\.css[^"]*)"[^>]*>/g)].map(m=>m[1]);
+const css = (await Promise.all(cssUrls.map(url=>fetch(new URL(url,base)).then(res=>res.text())))).join("");
+assert.ok(css.includes("1.32") && css.includes("object-fit:cover"));
+const root = await fetch("https://premier.furniture/");
+assert.ok(root.ok && (await root.text()).includes("Shop by room"));

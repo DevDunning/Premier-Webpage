@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm install --prefix /tmp/premier-qa --ignore-scripts --no-audit --no-fund @sparticuz/chromium@131.0.1 playwright-core@1.49.1 && cp scripts/mobile.mjs /tmp/premier-qa/mobile.mjs && node /tmp/premier-qa/mobile.mjs && node scripts/catalog-photos.mjs && next build",
+    "build": "node scripts/check-storefront.mjs && node scripts/catalog-photos.mjs && next build",
     "check:storefront": "node scripts/check-storefront.mjs",
     "start": "next start",
     "lint": "eslint .",

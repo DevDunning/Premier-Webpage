@@ -63,14 +63,14 @@ export default function CategoryComingSoon({
             </div>
           </div>
 
-          <div className="relative aspect-[4/3] w-full self-center bg-stone-50">
+          <div className="relative aspect-[4/3] overflow-hidden w-full self-center bg-stone-50">
             <Image
               src={category.image}
               alt={category.imageAlt}
               fill
               priority
               sizes="(max-width: 1023px) 100vw, 50vw"
-              className="object-cover"
+              className={category.slug === "mattresses" ? "object-cover max-md:scale-[1.32]" : "object-cover"}
               style={{ objectFit: category.imageFit, objectPosition: category.imagePosition }}
             />
           </div>

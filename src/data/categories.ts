@@ -5,7 +5,7 @@ export type FurnitureCategory = {
   image: string;
   imageAlt: string;
   imagePosition?: string;
-  imageFit?: "contain" | "scale-down";
+  imageFit?: "contain";
   summary: string;
   introduction: string;
   highlights: string[];
@@ -50,7 +50,6 @@ export const categories: FurnitureCategory[] = [
     title: "Mattresses",
     eyebrow: "Better rest starts here",
     image: "/images/beautyrestbase.png",
-    imageFit: "scale-down",
     imageAlt: "Premium mattress and adjustable base",
     summary:
       "Compare trusted mattress brands, comfort levels, and sleep solutions in person.",

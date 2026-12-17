@@ -1,7 +1,10 @@
 // Fixed retailer sources only. Never use a generic category or search result.
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 
-const sources = JSON.parse(await readFile("src/data/photoSources.json", "utf8"));
+// External listings are research material. Production uses local assets only.
+const sources = process.env.VERCEL_ENV === "preview"
+  ? JSON.parse(await readFile("src/data/photoSources.json", "utf8"))
+  : [];
 const manifest = {};
 const sharp = await import("sharp").then(m => m.default).catch(() => null);
 const folder = "public/images/catalog-imports";
@@ -50,8 +53,7 @@ async function listingPhoto(page, model) {
   if (hosts.includes(url.hostname)) return url.href;
 }
 
-await Promise.all(sources.map(async ({id, page, model, direct, review}) => {
-  if (review && process.env.VERCEL_ENV !== "preview") return;
+await Promise.all(sources.map(async ({ id, page, model, direct }) => {
   if (!sharp) return;
   for (const source of direct ? [() => direct] : [() => listingPhoto(page, model)]) {
     try {

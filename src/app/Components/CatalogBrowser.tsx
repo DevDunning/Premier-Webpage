@@ -3,7 +3,7 @@
 import ImagesComingSoon from "@/app/Components/ImagesComingSoon";
 import Inquiry from "@/app/Components/Inquiry";
 import SeatingSetCard from "./SeatingSetCard";
-import { seatingSets } from "@/data/seatingSets";
+import { searchCatalog, widthInches } from "@/lib/catalogSearch";
 import { productPagePath } from "@/lib/product-pages";
 import ProductPhotos from "./ProductPhotos";
 import Link from "next/link";
@@ -12,15 +12,6 @@ import { useState } from "react";
 
 const controlStyle = "mt-1 block min-h-11 w-full rounded-lg border border-stone-400 bg-white px-3 text-gray-950 focus-visible:outline-red-700";
 const sizes = ["Twin", "Twin XL", "Full", "Queen", "King", "California King"];
-
-function widthInches(item: CatalogItem) {
-  const specs = item.specifications;
-  const raw = specs?.Width ?? specs?.Dimensions ?? specs?.["Table dimensions"] ?? "";
-  const match = raw.match(/^(\d+(?:\.\d+)?)([¼½¾]?)(?:″\s*W| inches?$)/i);
-  if (!match) return undefined;
-  const fraction = ({ "¼": 0.25, "½": 0.5, "¾": 0.75 } as Record<string, number>)[match[2]] ?? 0;
-  return Number(match[1]) + fraction;
-}
 
 function ProductCard({ product }: { product: CatalogItem }) {
   const productPath = productPagePath(product.id);
@@ -82,27 +73,12 @@ export default function CatalogBrowser({ items }: { items: CatalogItem[] }) {
     setSort("featured");
     setPhotosOnly(false);
   }
-  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const matches = (product: CatalogItem) => {
-    if (brand && product.brand !== brand) return false;
-    if (itemType && product.specifications?.["Item type"] !== itemType) return false;
-    if (size && product.specifications?.Size !== size) return false;
-    if (width && (widthInches(product) ?? Infinity) > Number(width)) return false;
-    if (photosOnly && !product.images.length) return false;
-    const text = [product.name, product.brand, product.id, product.description, ...Object.values(product.specifications ?? {})].join(" ").toLowerCase();
-    const itemNumber = product.id.replace(/[^a-z0-9]/gi, "").toLowerCase();
-    return terms.every(term => text.includes(term) || (/^[a-z0-9#-]*\d[a-z0-9-]*$/i.test(term) && itemNumber.includes(term.replace(/[^a-z0-9]/gi, ""))));
-  };
-  const selection = items.filter(matches);
-  const pairs = seatingSets.flatMap(set => {
-    const sofa = items.find(product => product.id === set.sofaId);
-    const loveseat = items.find(product => product.id === set.loveseatId);
-    return sofa && loveseat && matches(sofa) && matches(loveseat) ? [{ ...set, sofa, loveseat }] : [];
+  const { selection, pairs, singles } = searchCatalog(items, {
+    query, brand, itemType, size, width, photosOnly,
   });
-  const pairedIds = new Set(pairs.flatMap(pair => [pair.sofaId, pair.loveseatId]));
   const cards = [
     ...pairs.map(pair => ({ name: pair.name + " Sofa & Loveseat", product: pair.sofa, pair })),
-    ...selection.filter(item => !pairedIds.has(item.id))
+    ...singles
       .map(product => ({ name: product.name, product, pair: undefined })),
   ];
   const hasPhotos = ({ pair, product }: (typeof cards)[number]) =>

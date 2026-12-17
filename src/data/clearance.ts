@@ -65,6 +65,7 @@ export const clearanceItems: ClearanceItem[] = [
 ];
 
 export type AdditionalClearanceOffer = {
+  reference: string;
   name: string;
   price: number;
   id?: string;
@@ -82,18 +83,21 @@ export type AdditionalClearanceOffer = {
 
 export const additionalClearanceOffers: AdditionalClearanceOffer[] = [
   {
+    reference: "home-run-gray",
     "name": "HomeRun Gray Sofa & Loveseat Set",
     "description": "Two coordinating pieces in gray upholstery. The green-tag price covers the HomeRun sofa and loveseat together.",
     status: "available",
     "price": 1500
   },
   {
+    reference: "coaster-set",
     "name": "Coaster Sofa & Loveseat Set",
     "description": "A Coaster sofa and coordinating loveseat, priced together as a two-piece clearance set.",
     status: "available",
     "price": 1698
   },
   {
+    reference: "crushed-beige",
     "name": "Crushed Beige Sofa & Loveseat Set",
     photos: catalogPhotos("crushed-beige"),
     "photoPage": "https://www.buddyrents.com/delta-furniture-sofa-and-loveseat-3000-22s-l-crushed-beige.html",
@@ -102,6 +106,7 @@ export const additionalClearanceOffers: AdditionalClearanceOffer[] = [
     "price": 998
   },
   {
+    reference: "black-floor-mirror",
     name: "Black Tilting Floor Mirror",
     price: 199,
     status: "available",

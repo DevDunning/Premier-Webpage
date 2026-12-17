@@ -19,6 +19,10 @@ export function widthInches(item: CatalogItem) {
   return Number(match[1]) + fraction;
 }
 
+function itemNumber(value: string) {
+  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
 function matchesTerms(product: CatalogItem, terms: string[]) {
   const fields = [
     product.name,
@@ -28,25 +32,30 @@ function matchesTerms(product: CatalogItem, terms: string[]) {
     ...Object.values(product.specifications ?? {}),
   ];
   const text = fields.join(" ").toLowerCase();
-  const id = product.id.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const id = itemNumber(product.id);
 
   return terms.every(term => {
     if (text.includes(term)) return true;
     // Customers often omit punctuation from the printed item number.
     if (!/^[a-z0-9#-]*\d[a-z0-9-]*$/.test(term)) return false;
-    return id.includes(term.replace(/[^a-z0-9]/g, ""));
+    return id.includes(itemNumber(term));
   });
 }
 
 export function searchCatalog(items: CatalogItem[], filters: Filters) {
   const { query, brand, itemType, size, width, photosOnly } = filters;
   const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  // Companion pieces can mention each other in descriptions. An exact SKU wins.
+  const number = itemNumber(query);
+  const exact = /\d/.test(number) && items.some(item => itemNumber(item.id) === number);
+
   const selection = items.filter(product => {
     if (brand && product.brand !== brand) return false;
     if (itemType && product.specifications?.["Item type"] !== itemType) return false;
     if (size && product.specifications?.Size !== size) return false;
     if (width && (widthInches(product) ?? Infinity) > Number(width)) return false;
     if (photosOnly && !product.images.length) return false;
+    if (exact) return itemNumber(product.id) === number;
     return !terms.length || matchesTerms(product, terms);
   });
 

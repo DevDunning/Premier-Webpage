@@ -1,6 +1,5 @@
 "use client";
 
-import ImagesComingSoon from "@/app/Components/ImagesComingSoon";
 import Inquiry from "@/app/Components/Inquiry";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,16 +19,15 @@ function PieceName({ item }: { item: CatalogItem }) {
 export default function SeatingSetCard({ name, cover, sofa, loveseat }: Props) {
   const [view, setView] = useState<View>("Set");
   const piece = view === "Loveseat" ? loveseat : sofa;
-  const setHasPhoto = Boolean(cover || sofa.images.length || loveseat.images.length);
   const title = name + " Sofa & Loveseat";
-  const choices = (["Set", "Sofa", "Loveseat"] as View[]).filter(v => v === "Set" || (v === "Sofa" ? sofa : loveseat).images.length);
+  const choices: View[] = ["Set", "Sofa", "Loveseat"];
   return (
     <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-      {view === "Set" && setHasPhoto && (
+      {view === "Set" && (
         <div className="relative aspect-[4/3] w-full bg-stone-50">
           {cover ? <Image src={cover} alt={`${sofa.brand} ${name} sofa and loveseat together`} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" className="object-contain" /> : (
             <span className="grid h-full grid-flow-col auto-cols-fr items-center gap-1 bg-white p-2">
-              {[sofa, loveseat].filter(item => item.images.length).map(item => (
+              {[sofa, loveseat].map(item => (
                 <span key={item.id} className="relative block h-full">
                   <Image src={item.images[0]} alt={item.name} fill sizes="(min-width: 1024px) 16vw, 40vw" className="object-contain" />
                 </span>
@@ -53,7 +51,7 @@ export default function SeatingSetCard({ name, cover, sofa, loveseat }: Props) {
         <div aria-live="polite" className="mt-3 text-sm leading-relaxed text-gray-600">
           {view === "Set" ? (
             <div className="space-y-3">
-              {[sofa, loveseat].map(item => <div key={item.id}><p className="font-semibold text-gray-900"><PieceName item={item} /></p>{!item.images.length && <ImagesComingSoon />}<p>{item.description}</p></div>)}
+              {[sofa, loveseat].map(item => <div key={item.id}><p className="font-semibold text-gray-900"><PieceName item={item} /></p><p>{item.description}</p></div>)}
             </div>
           ) : (
             <>

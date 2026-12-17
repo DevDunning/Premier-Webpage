@@ -4,6 +4,8 @@ export type FurnitureCategory = {
   eyebrow: string;
   image: string;
   imageAlt: string;
+  imagePosition?: string;
+  imageFit?: "contain" | "scale-down";
   summary: string;
   introduction: string;
   highlights: string[];
@@ -15,8 +17,8 @@ export const categories: FurnitureCategory[] = [
     slug: "living-room",
     title: "Living Room Furniture",
     eyebrow: "Comfort for everyday living",
-    image: "/images/Marley.jpg",
-    imageAlt: "Coordinating living room furniture",
+    image: "/images/products/ashley-mixed-set.webp",
+    imageAlt: "Ashley Mixed Motion Shadow sofa and loveseat",
     summary:
       "Browse sofas, loveseats, accent chairs and lamps for your living room.",
     introduction:
@@ -48,6 +50,7 @@ export const categories: FurnitureCategory[] = [
     title: "Mattresses",
     eyebrow: "Better rest starts here",
     image: "/images/beautyrestbase.png",
+    imageFit: "scale-down",
     imageAlt: "Premium mattress and adjustable base",
     summary:
       "Compare trusted mattress brands, comfort levels, and sleep solutions in person.",
@@ -63,8 +66,9 @@ export const categories: FurnitureCategory[] = [
     slug: "recliners",
     title: "Recliners",
     eyebrow: "Settle into real comfort",
-    image: "/images/bestrecliner.jpg",
-    imageAlt: "Upholstered reclining chair",
+    image: "/images/products/ashley-U4380998-view-0.webp",
+    imageAlt: "Ashley Leesworth Ocean blue power rocker recliner",
+    imagePosition: "50% 80%",
     summary:
       "Shop comfortable reclining seating designed for relaxation and everyday use.",
     introduction:
@@ -79,8 +83,8 @@ export const categories: FurnitureCategory[] = [
     slug: "dining",
     title: "Dining Room Furniture",
     eyebrow: "Made for gathering",
-    image: "/images/dining.jpg",
-    imageAlt: "Dining table with coordinating chairs",
+    image: "/images/products/ashley-PCD609-225-view-0.webp",
+    imageAlt: "Ashley Tameride dining table and four upholstered chairs",
     summary:
       "Bring everyone together with dining tables, chairs, and coordinating sets.",
     introduction:
@@ -95,8 +99,9 @@ export const categories: FurnitureCategory[] = [
     slug: "coffee-tables",
     title: "Coffee & End Tables",
     eyebrow: "The finishing pieces",
-    image: "/images/coffee.png",
-    imageAlt: "Coordinating coffee table and end tables",
+    image: "/images/products/ashley-T402-13-view-0.webp",
+    imageFit: "contain",
+    imageAlt: "Ashley Landocken coffee table and matching end tables",
     summary:
       "Complete your room with coffee tables, end tables, and coordinating occasional pieces.",
     introduction:
@@ -112,6 +117,7 @@ export const categories: FurnitureCategory[] = [
     "title": "Sectional Sofas",
     "eyebrow": "",
     "image": "/images/products/catnapper-abraxas-room.webp",
+    imageFit: "contain",
     "imageAlt": "Catnapper Abraxas sectional arranged in a living room",
     "summary": "Compare stationary, modular and reclining sectionals for your living room.",
     "introduction": "Start with the wall length and the side where you want the return. Check the configuration pictured against the arrangement available in the showroom.",
@@ -134,8 +140,9 @@ export const categories: FurnitureCategory[] = [
     "slug": "lift-chairs",
     "title": "Power Lift Chairs",
     "eyebrow": "",
-    "image": "/images/products/ashley-1790312-view-0.webp",
-    "imageAlt": "Ashley Aureta charcoal power lift recliner",
+    "image": "/images/products/ashley-6390912-view-0.webp",
+    imageFit: "contain",
+    imageAlt: "Ashley Strawbill Shadow power lift chair with wired control",
     "summary": "Browse power lift chairs by brand, upholstery and model number.",
     "introduction": "Compare seat height, seat depth and the space behind the chair. Look at the upright and reclined positions where both views are available.",
     "highlights": [
@@ -159,8 +166,9 @@ export const categories: FurnitureCategory[] = [
     "slug": "bedroom-storage",
     "title": "Dressers, Chests & Nightstands",
     "eyebrow": "",
-    "image": "/images/products/B440-46-retail-0.webp",
-    "imageAlt": "Ashley Wynnlow five-drawer bedroom chest",
+    "image": "/images/products/B211-31-detail-0.webp",
+    imageAlt: "Ashley Drystan six-drawer dresser",
+    imagePosition: "50% 95%",
     "summary": "Compare bedside storage, wide dressers, tall chests and wardrobes.",
     "introduction": "Start with the space beside your bed or along the wall. Compare drawer counts and finishes, and check the room needed to open the drawers.",
     "highlights": [

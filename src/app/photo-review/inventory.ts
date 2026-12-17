@@ -46,7 +46,7 @@ export function reviewInventory(): ReviewItem[] {
       note: item.photoNote,
       source: source?.page || product.source || product.imageSource,
       compare: source?.review,
-      candidate: source?.review ? imported[item.id] : undefined,
+      candidate: imported[item.id] ?? product.images.find(path => !item.images.includes(path)),
     };
   });
 
@@ -65,6 +65,7 @@ export function reviewInventory(): ReviewItem[] {
       description: offer.description,
       categories: ["Clearance"],
       images: [...new Set(images)],
+      candidate: imported[reference],
       source: "imageSource" in offer ? offer.imageSource : offer.photoPage,
       price: offer.price,
       availability: offer.status,

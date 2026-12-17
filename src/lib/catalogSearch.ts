@@ -7,7 +7,6 @@ type Filters = {
   itemType: string;
   size: string;
   width: string;
-  photosOnly: boolean;
 };
 
 export function widthInches(item: CatalogItem) {
@@ -43,7 +42,7 @@ function matchesTerms(product: CatalogItem, terms: string[]) {
 }
 
 export function searchCatalog(items: CatalogItem[], filters: Filters) {
-  const { query, brand, itemType, size, width, photosOnly } = filters;
+  const { query, brand, itemType, size, width } = filters;
   const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   // Companion pieces can mention each other in descriptions. An exact SKU wins.
   const number = itemNumber(query);
@@ -54,7 +53,6 @@ export function searchCatalog(items: CatalogItem[], filters: Filters) {
     if (itemType && product.specifications?.["Item type"] !== itemType) return false;
     if (size && product.specifications?.Size !== size) return false;
     if (width && (widthInches(product) ?? Infinity) > Number(width)) return false;
-    if (photosOnly && !product.images.length) return false;
     if (exact) return itemNumber(product.id) === number;
     return !terms.length || matchesTerms(product, terms);
   });

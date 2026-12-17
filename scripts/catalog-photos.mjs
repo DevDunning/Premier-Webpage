@@ -98,13 +98,23 @@ for (const name of ["products","categories","clearance","seatingSets","brands"])
 for (const path of Object.values(manifest)) paths.add(path);
 const files = [...paths];
 const invalid = [];
+const undersized = [];
 for (let i=0;i<files.length;i+=8) {
   await Promise.all(files.slice(i,i+8).map(async file => {
     try {
-      const meta = await sharp("public"+file).metadata();
-      if (!meta.width || !meta.height) invalid.push(file);
+      const photo = sharp("public" + file, { failOn: "warning" });
+      const { width, height } = await photo.metadata();
+      if (!width || !height) throw Error("Invalid dimensions");
+      await photo.resize(1, 1).toBuffer();
+
+      if (file.startsWith("/images/products/") &&
+          (Math.max(width, height) < 600 || Math.min(width, height) < 340)) {
+        undersized.push(file);
+      }
     } catch { invalid.push(file); }
   }));
 }
 console.log("Checked", files.length, "catalog image files", invalid);
 if (invalid.length) throw Error("Missing or unreadable catalog images: "+invalid.join(", "));
+
+await writeFile("src/data/smallPhotos.json", JSON.stringify(undersized.sort(), null, 2) + "\n");

@@ -1,16 +1,15 @@
 "use client";
 
-import ImagesComingSoon from "@/app/Components/ImagesComingSoon";
 import Image from "next/image";
 import { useRef, useState } from "react";
 
-export default function ProductPhotos({ images: original, name, labels, sizes = "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" }: { images: string[]; labels?: string[]; name: string; sizes?: string }) {
+export default function ProductPhotos({ images: original, name, labels, sizes = "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 352px" }: { images: string[]; labels?: string[]; name: string; sizes?: string }) {
   const [selected, setSelected] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
   const [expanded, setExpanded] = useState(false);
   const [failed, setFailed] = useState<string[]>([]);
   const images = original.filter(src => !failed.includes(src));
-  if (!images.length) return <div className="p-5"><ImagesComingSoon /></div>;
+  if (!images.length) return null;
   const photo = images[selected] ?? images[0];
   function unavailable(src: string) {
     setFailed(current => current.includes(src) ? current : [...current, src]);
@@ -45,7 +44,7 @@ export default function ProductPhotos({ images: original, name, labels, sizes = 
             <button type="button" onClick={() => dialog.current?.close()} className="min-h-11 rounded-lg border px-4 font-semibold">Close</button>
           </div>
           <div className="relative my-2 h-[45dvh] sm:h-[54dvh]">
-            <Image onError={() => unavailable(photo)} src={photo} alt={alt} fill sizes="(max-width: 1100px) 92vw, 1024px" className="object-contain" />
+            <Image onError={() => unavailable(photo)} src={photo} alt={alt} fill unoptimized className="object-scale-down" />
           </div>
           {images.length > 1 && <div className="flex items-center justify-between gap-2">
             <button type="button" onClick={() => setSelected(i => (i + images.length - 1) % images.length)} className="min-h-11 rounded-lg border px-3 font-semibold">Previous</button>

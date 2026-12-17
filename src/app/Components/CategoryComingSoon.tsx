@@ -63,7 +63,7 @@ export default function CategoryComingSoon({
             </div>
           </div>
 
-          <div className="relative aspect-[3/2] lg:aspect-auto">
+          <div className="relative aspect-[4/3] w-full self-center bg-stone-50">
             <Image
               src={category.image}
               alt={category.imageAlt}
@@ -71,8 +71,8 @@ export default function CategoryComingSoon({
               priority
               sizes="(max-width: 1023px) 100vw, 50vw"
               className="object-cover"
+              style={{ objectFit: category.imageFit, objectPosition: category.imagePosition }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-transparent to-transparent lg:bg-gradient-to-r lg:from-gray-950/40 lg:to-transparent" />
           </div>
         </div>
       </section>

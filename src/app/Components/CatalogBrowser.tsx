@@ -1,6 +1,5 @@
 "use client";
 
-import ImagesComingSoon from "@/app/Components/ImagesComingSoon";
 import Inquiry from "@/app/Components/Inquiry";
 import SeatingSetCard from "./SeatingSetCard";
 import { searchCatalog, widthInches } from "@/lib/catalogSearch";
@@ -54,7 +53,6 @@ export default function CatalogBrowser({ items }: { items: CatalogItem[] }) {
   const [size, setSize] = useState("");
   const [width, setWidth] = useState("");
   const [sort, setSort] = useState("featured");
-  const [photosOnly, setPhotosOnly] = useState(false);
   const mattresses = items.some(item => item.category === "mattresses");
   const brands = [...new Set(items.map(item => item.brand))].sort((a, b) => a.localeCompare(b));
   const types = [...new Set(items.flatMap(item => {
@@ -63,7 +61,7 @@ export default function CatalogBrowser({ items }: { items: CatalogItem[] }) {
   }))].sort((first, second) => first.localeCompare(second));
   const availableSizes = sizes.filter(value => items.some(item => item.specifications?.Size === value));
   const hasWidths = items.some(item => widthInches(item) !== undefined);
-  const filtering = Boolean(query.trim() || brand || itemType || size || width || photosOnly);
+  const filtering = Boolean(query.trim() || brand || itemType || size || width);
   function reset() {
     setQuery("");
     setBrand("");
@@ -71,22 +69,16 @@ export default function CatalogBrowser({ items }: { items: CatalogItem[] }) {
     setSize("");
     setWidth("");
     setSort("featured");
-    setPhotosOnly(false);
   }
   const { selection, pairs, singles } = searchCatalog(items, {
-    query, brand, itemType, size, width, photosOnly,
+    query, brand, itemType, size, width,
   });
-  const cards = [
+  const entries = [
     ...pairs.map(pair => ({ name: pair.name + " Sofa & Loveseat", product: pair.sofa, pair })),
     ...singles
       .map(product => ({ name: product.name, product, pair: undefined })),
   ];
-  const hasPhotos = ({ pair, product }: (typeof cards)[number]) =>
-    Boolean(product.images.length || pair?.cover || pair?.loveseat.images.length);
-  const additional = cards.filter(card => !hasPhotos(card));
-  const entries = cards.filter(hasPhotos);
   if (sort !== "featured") {
-    additional.sort((a, b) => (sort === "az" ? 1 : -1) * a.name.localeCompare(b.name, "en", { numeric: true }));
     entries.sort((a, b) => (sort === "az" ? 1 : -1) * a.name.localeCompare(b.name, "en", { numeric: true }));
   }
   return (
@@ -127,7 +119,6 @@ export default function CatalogBrowser({ items }: { items: CatalogItem[] }) {
               <option value="featured">Featured</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option>
             </select>
           </label>
-          <label className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold"><input type="checkbox" checked={photosOnly} onChange={e => setPhotosOnly(e.target.checked)} />With photos</label>
           {(filtering || sort !== "featured") && <button type="button" onClick={reset} className="min-h-11 text-sm font-semibold text-red-700 underline">Reset filters</button>}
         </div>
         <p role="status" className="mt-3 text-sm text-gray-700">{selection.length ? selection.length + (selection.length === 1 ? " item" : " items") : mattresses ? "No display matches. Clear the filters to choose a model and request your size." : "No matches. Remove a filter or try a shorter search."}{(width || size) && " Only items with a recorded measurement or size are included."}</p>
@@ -138,26 +129,6 @@ export default function CatalogBrowser({ items }: { items: CatalogItem[] }) {
               : <ProductCard key={product.id} product={product} />
             )}
           </div>
-        )}
-        {additional.length > 0 && (
-          <details key={filtering ? "search" : "browse"} open className="mt-8 rounded-2xl border border-gray-200 bg-white p-4 sm:p-6">
-            <summary className="min-h-11 cursor-pointer rounded-md py-2 text-lg font-bold text-gray-950">More showroom options ({additional.length})</summary>
-            <ul className="mt-3 divide-y divide-stone-200">
-              {additional.map(({ product, pair }) => {
-                const code = pair ? pair.sofa.id + " / " + pair.loveseat.id : product.id;
-                const name = pair ? pair.name + " Sofa & Loveseat" : product.name;
-                return <li key={product.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
-                  <div className="max-w-lg"><p className="text-xs font-semibold text-stone-600">{product.brand} · {code}</p>
-                    <h3 className="my-1.5 font-bold">{name}</h3>
-                    <ImagesComingSoon />
-                    <p className="mt-1 text-sm text-stone-700">{pair ? "Ask about the set or either piece." : product.description}</p>
-                    {!pair && product.specifications && <p className="mt-1 text-sm text-stone-600">{Object.values(product.specifications).join(" · ")}</p>}
-                  </div>
-                  <div className="w-full sm:w-52"><Inquiry name={product.brand + " " + name.split(" · ")[0]} code={code} mattress={mattresses} /></div>
-                </li>;
-              })}
-            </ul>
-          </details>
         )}
       </div>
     </section>

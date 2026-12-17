@@ -1,6 +1,6 @@
 import { categories, getCategory } from "@/data/categories";
 import { products, type CatalogItem, type GalleryProduct } from "@/data/products";
-import { catalogPhotos } from "./catalogPhotos";
+import { storefrontPhotos } from "./catalogPhotos";
 
 // Storage intentionally appears in both Bedroom and its own collection.
 const dedicatedCollections: Record<string, string> = {
@@ -33,27 +33,9 @@ export function categoryMemberships() {
   return memberships;
 }
 
-const arrangement = "Sample arrangement. Ask which pieces are on display.";
-const knoxville = "Knoxville collection shown. Ask about the configuration on display.";
-const photoNotes: Record<string, string> = {
-  "75115": "Model photo shows a sample finish. The showroom island has a green base.",
-  "4891": "Shown in Walnut. Ask about the finish on display.",
-  "LV4220961": knoxville,
-  "LV4220960": knoxville,
-  "3145": arrangement,
-  "30901": arrangement,
-};
-
-function importedPhotoNote(product: GalleryProduct) {
-  if (photoNotes[product.id]) return photoNotes[product.id];
-  if (product.category === "mattresses") return "Model shown for reference. Mattress size may vary.";
-  if (product.category === "dining") return "Collection photo. Confirm the finish and chairs with the showroom.";
-  return product.photoNote;
-}
-
 // Only customer-facing fields cross the server/client boundary.
 export function toCatalogItem(product: GalleryProduct): CatalogItem {
-  const imported = catalogPhotos(product.id);
+  const images = storefrontPhotos(product);
   return {
     id: product.id,
     name: product.name,
@@ -64,8 +46,8 @@ export function toCatalogItem(product: GalleryProduct): CatalogItem {
     stagedPhoto: product.stagedPhoto,
     storeReference: product.storeReference,
     collectionReference: product.collectionReference,
-    images: [...imported, ...product.images],
-    imageLabels: [...imported.map(() => product.name), ...(product.imageLabels ?? [])],
-    photoNote: imported.length ? importedPhotoNote(product) : product.photoNote,
+    images,
+    imageLabels: product.imageLabels?.filter((_, index) => images.includes(product.images[index])),
+    photoNote: product.photoNote,
   };
 }

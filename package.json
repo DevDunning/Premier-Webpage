@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/catalog-photos.mjs && next build && node scripts/check-storefront.mjs",
+    "build": "node scripts/catalog-photos.mjs && next build",
     "check:storefront": "node scripts/check-storefront.mjs",
     "start": "next start",
     "lint": "eslint .",

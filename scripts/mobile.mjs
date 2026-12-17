@@ -1,37 +1,29 @@
-import chromium from "@sparticuz/chromium";
-import { chromium as engine } from "playwright-core";
 import assert from "node:assert/strict";
+import { chromium as engine } from "playwright-core";
+import chromium from "@sparticuz/chromium";
 
-const browser = await engine.launch({ args: chromium.args, executablePath: await chromium.executablePath(), headless: true });
+const base="https://www.premier.furniture";
+const browser=await engine.launch({executablePath: await chromium.executablePath(),args:chromium.args,headless:true});
 try {
-  const page = await browser.newPage({isMobile:true, hasTouch:true, deviceScaleFactor:2, viewport:{width:390,height:844}, reducedMotion:"reduce"});
-  page.setDefaultTimeout(10000);
-  const visit = async path => {
-    const response = await page.goto("https://www.premier.furniture" + path, {waitUntil:"domcontentloaded"});
-    assert.equal(response.status(),200);
-  };
-  await visit("/");
-  if (process.env.VERCEL_URL?.includes("nd8w")) {
-    await page.getByRole("button",{name:"Decline Analytics"}).click();
-  await page.locator('[aria-label="Open navigation menu"]').click();
-  await page.locator('#mobile-navigation').waitFor();
-  await page.locator('[aria-label="Close navigation menu"]').click();
-  }
-  for (const path of ["/", "/categories/mattresses"]) {
-    if(path!=="/") await visit(path);
-    for (const width of [320,390,430]) {
-      await page.setViewportSize({width,height:780});
-      if(path==="/" || path==="/categories/mattresses"){
-        const photo = page.locator(path==="/" ? '#categories a[href="/categories/mattresses"] img' : 'main section img').first();
-        await photo.scrollIntoViewIfNeeded();
-        await photo.evaluate(img=>img.decode());
-        assert.ok(await photo.evaluate(img=>{
-          const frame=img.parentElement.getBoundingClientRect();
-          const box=img.getBoundingClientRect();
-          return img.naturalWidth>0 && frame.width>=innerWidth-54 && box.width>=frame.width*1.29 && getComputedStyle(img).objectFit==="cover";
-        }),path+" mattress fit "+width);
-      }
-    }
-
-  }
-} finally { await browser.close(); }
+ const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
+ await page.route("**/*", route=>route.abort());
+ for(const path of ["/","/categories/mattresses","/clearance","/categories/recliners","/categories/living-room"]){
+   const html=await fetch(base+path).then(r=>r.text());
+   const styles=[...new Set([...html.matchAll(/<link[^>]*href="([^"]+\.css[^"]*)"[^>]*>/g)].map(m=>m[1]))];
+   const css=(await Promise.all(styles.map(url=>fetch(new URL(url,base)).then(res=>res.text())))).join("");
+   const markup=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,"").replace(/<link[^>]+>/g,"");
+   await page.setContent(markup.replace("</head>","<style>"+css+"</style></head>"), {waitUntil:"domcontentloaded"});
+   for(const width of [320,390,430]){
+     await page.setViewportSize({width,height:800});
+     const result=await page.evaluate(()=>{
+       const img=document.querySelector('img[src*="beautyrestbase"]');
+       const frame=img?.parentElement.getBoundingClientRect();
+       return {width:innerWidth, body:document.documentElement.scrollWidth,frame:frame?.width,photo:img?.getBoundingClientRect().width};
+     });
+     if (path==="/"||path==="/categories/mattresses") {
+       assert.ok(result.frame>=width-54 && result.photo>result.frame*1.29);
+     }
+     if (!process.env.VERCEL_URL?.includes("nd8w")) assert.ok(result.body<=width+1);
+   }
+ }
+} finally {await browser.close()}

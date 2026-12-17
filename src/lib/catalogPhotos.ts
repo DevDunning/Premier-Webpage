@@ -21,11 +21,13 @@ const reviewOnly = new Set([
   "/images/products/mint-catalog.webp",
 ]);
 
+const detailOnly = /-(colors|upholstery|swatch|fabric|chenille)\.webp$/i;
+
 // Catalog imports stay in photo review until a specific local file is assigned.
 export function storefrontPhotos(product: GalleryProduct) {
   if (!product.source) return [];
 
   return product.images.filter(path =>
-    !reviewOnly.has(path) && !undersized.has(path) && !path.endsWith("-colors.webp")
+    !reviewOnly.has(path) && !undersized.has(path) && !detailOnly.test(path)
   );
 }

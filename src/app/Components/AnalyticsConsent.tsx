@@ -116,7 +116,7 @@ export default function AnalyticsConsent() {
           role="dialog"
           aria-label="Cookie and analytics preferences"
           aria-describedby="cookie-consent-description"
-          className="fixed inset-x-4 bottom-4 z-[100] mx-auto max-w-3xl rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl sm:p-6"
+          className="fixed inset-x-4 bottom-4 z-[100] max-h-[calc(100dvh-2rem)] overflow-y-auto mx-auto max-w-3xl rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl sm:p-6"
         >
           <div className="grid gap-5 md:grid-cols-[1fr_auto] md:items-center">
             <div>

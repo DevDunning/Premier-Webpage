@@ -83,7 +83,7 @@ export default function Navbar() {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="border-t border-gray-200 bg-white px-4 py-4 shadow-lg lg:hidden"
+          className="max-h-[70dvh] overflow-y-auto border-t border-gray-200 bg-white px-4 py-4 shadow-lg lg:hidden"
         >
           <div className="mx-auto grid max-w-6xl gap-1">
             {navigation.map((item) => (

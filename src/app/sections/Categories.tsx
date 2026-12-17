@@ -15,13 +15,13 @@ export default function Categories() {
               href={`/categories/${category.slug}`}
               className="group overflow-hidden rounded-2xl border border-stone-200 bg-white transition-shadow hover:shadow-lg focus-visible:outline-red-700"
             >
-              <div className="relative aspect-[4/3] bg-stone-50">
+              <div className="relative aspect-[4/3] overflow-hidden bg-stone-50">
                 <Image
                   src={category.image}
                   alt=""
                   fill
                   sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 352px"
-                  className="object-cover"
+                  className={category.slug === "mattresses" ? "object-cover max-md:scale-[1.32]" : "object-cover"}
                   style={{ objectFit: category.imageFit, objectPosition: category.imagePosition }}
                 />
               </div>
